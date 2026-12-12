@@ -1,0 +1,7 @@
+# Trae IDE generated share/preview packages
+.trae-html-share-packages/
+
+# OS metadata
+Thumbs.db
+Desktop.ini
+.DS_Store

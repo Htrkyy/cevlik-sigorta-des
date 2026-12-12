@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Çevlik Sigorta — Web Sitesi Yenileme Projesi · Tasarım Yönleri</title>
+<meta name="description" content="Çevlik Sigorta web sitesi yenileme projesi için hazırlanan üç farklı tasarım yönünü karşılaştırın.">
+
+<!-- Anti-FOUC theme bootstrap + progressive-enhancement flag (runs before first paint) -->
+<script>
+  (function () {
+    try {
+      var stored = localStorage.getItem('cs-theme');
+      var theme = stored || ((window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    } catch (e) {
+      document.documentElement.setAttribute('data-theme', 'light');
+    }
+    document.documentElement.classList.add('js-enabled');
+  })();
+</script>
+
+<!-- REPLACE: Gateway fonts (Instrument Sans + DM Sans). Degrades to the system stack if the CDN is unavailable. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Libre+Franklin:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Karla:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="gateway.css">
+</head>
+<body>
+
+<a class="skip-link" href="#concepts">İçeriğe geç</a>
+
+<!-- ============================= HEADER ============================= -->
+<header class="gate-head">
+  <div class="wrap gate-head__inner">
+    <!-- REPLACE: Company logo -->
+    <a class="gate-brand" href="index.html" aria-label="Çevlik Sigorta — ana sayfa">
+      <img src="assets/gateway/cevliklogo.svg" alt="Çevlik Sigorta" width="1536" height="1024" class="gate-brand__logo">
+    </a>
+
+    <div class="gate-head__right">
+      <span class="gate-head__tag">Tasarım Yönleri · 2026</span>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Açık / koyu temayı değiştir" aria-pressed="false">
+        <svg class="ico ico--sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4.2"></circle>
+          <path d="M12 2.4v2.6M12 19v2.6M2.4 12h2.6M19 12h2.6M5.2 5.2l1.9 1.9M16.9 16.9l1.9 1.9M18.8 5.2l-1.9 1.9M7.1 16.9l-1.9 1.9"></path>
+        </svg>
+        <svg class="ico ico--moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M20.5 14.3A8.6 8.6 0 0 1 9.7 3.5a8.6 8.6 0 1 0 10.8 10.8Z"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============================= INTRO ============================= -->
+  <section class="intro" aria-labelledby="introTitle">
+    <div class="wrap">
+      <p class="eyebrow">WEB SİTESİ YENİLEME PROJESİ</p>
+      <h1 class="intro__title" id="introTitle">Çevlik Sigorta için üç tasarım yönü</h1>
+      <p class="intro__lead">
+        Bu sayfa, Çevlik Sigorta web sitesi için hazırlanan üç farklı tasarım yönünü
+        karşılaştırmanız amacıyla hazırlanmıştır. Her konsept bağımsız ve eksiksiz bir
+        web sitesidir; aşağıdan inceleyebilirsiniz.
+      </p>
+      <p class="intro__meta">
+        Çevlik Sigorta Aracılık Hizmetleri Ltd. Şti. · Kuruluş 2002 · Sancaktepe / İstanbul
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================= CONCEPTS ============================= -->
+  <section class="concepts" id="concepts" aria-labelledby="conceptsTitle">
+    <h2 class="sr-only" id="conceptsTitle">Tasarım konseptleri</h2>
+    <div class="wrap">
+      <ol class="grid">
+
+        <!-- ---------- 01 — KURUMSAL KLASİK ---------- -->
+        <li class="concept" data-reveal style="--d:0ms">
+          <div class="concept__preview">
+            <div class="frame">
+              <div class="frame__bar">
+                <span class="frame__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="frame__url">cevliksigorta.com</span>
+              </div>
+
+              <!-- CSS-drawn miniature of concept 01 homepage -->
+              <div class="mini mini--1" aria-hidden="true">
+                <div class="mini__head">
+                  <span class="mini__logo"><i class="mini__mark"></i><span class="mini__name">Çevlik Sigorta</span></span>
+                  <span class="mini__nav"><em>Ana Sayfa</em><em>Kurumsal</em><em>Sigortalar</em><em>İletişim</em></span>
+                  <span class="mini__cta">Teklif Al</span>
+                </div>
+                <div class="mini__hero">
+                  <div class="mini__photo" style="background-image:url('assets/gateway/hero-city.jpg')"></div>
+                  <div class="mini__scrim"></div>
+                  <div class="mini__copy">
+                    <span class="mini__h">2002'den bu yana güvenle yanınızdayız.</span>
+                    <span class="mini__p">Konut, araç, işyeri ve bireysel sigorta için doğru poliçe.</span>
+                    <span class="mini__btn">Online Teklif Al</span>
+                  </div>
+                </div>
+                <div class="mini__row">
+                  <span class="mini__card"><b>Eviniz İçin</b><i></i></span>
+                  <span class="mini__card"><b>Aracınız İçin</b><i></i></span>
+                  <span class="mini__card"><b>İşyeriniz İçin</b><i></i></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="concept__body">
+            <div class="concept__num">01</div>
+            <h3 class="concept__title">Kurumsal Klasik</h3>
+            <p class="concept__desc">
+              Güven veren, kurumsal ve sade. Lacivert, beyaz ve açık griden oluşan dengeli bir palet;
+              güçlü hizalama ve düzenli içerik yapısı. Tüm sektörler için en kolay uyarlanabilir seçenek.
+            </p>
+
+            <!-- REPLACE: Concept 01 brand colours -->
+            <ul class="palette" aria-label="Konsept 01 renk paleti">
+              <li class="swatch" style="--sw:#103C5A" data-hex="#103C5A"><span class="sr-only">#103C5A</span></li>
+              <li class="swatch" style="--sw:#2C8A9A" data-hex="#2C8A9A"><span class="sr-only">#2C8A9A</span></li>
+              <li class="swatch" style="--sw:#5A6B7A" data-hex="#5A6B7A"><span class="sr-only">#5A6B7A</span></li>
+              <li class="swatch" style="--sw:#F4F7F9" data-hex="#F4F7F9"><span class="sr-only">#F4F7F9</span></li>
+            </ul>
+
+            <p class="concept__type">Tipografi · Libre Franklin + IBM Plex Sans</p>
+
+            <a class="btn-primary" href="01-corporate-classic/index.html">
+              <span>Demoyu Aç</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
+            </a>
+          </div>
+        </li>
+
+        <!-- ---------- 02 — MODERN EDİTORYAL ---------- -->
+        <li class="concept" data-reveal style="--d:110ms">
+          <div class="concept__preview">
+            <div class="frame">
+              <div class="frame__bar">
+                <span class="frame__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="frame__url">cevliksigorta.com</span>
+              </div>
+
+              <!-- CSS-drawn miniature of concept 02 homepage -->
+              <div class="mini mini--2" aria-hidden="true">
+                <div class="mini__head">
+                  <span class="mini__logo"><i class="mini__mark"></i><span class="mini__name">Çevlik Sigorta</span></span>
+                  <span class="mini__nav"><em>Ana Sayfa</em><em>Kurumsal</em><em>Sigortalar</em><em>İletişim</em></span>
+                  <span class="mini__cta">Teklif Al</span>
+                </div>
+                <div class="mini__hero">
+                  <div class="mini__photo" style="background-image:url('assets/gateway/documents.jpg')"></div>
+                  <div class="mini__scrim"></div>
+                  <div class="mini__copy">
+                    <span class="mini__h">Güvence, doğru kurgulanmış bir ayrıntıdır.</span>
+                    <span class="mini__p">Konut, araç, işyeri ve bireysel sigorta çözümleri.</span>
+                    <span class="mini__btn">Teklif Alın</span>
+                  </div>
+                </div>
+                <div class="mini__row">
+                  <span class="mini__card"><b>Eviniz İçin</b><i></i></span>
+                  <span class="mini__card"><b>Aracınız İçin</b><i></i></span>
+                  <span class="mini__card"><b>İşyeriniz İçin</b><i></i></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="concept__body">
+            <div class="concept__num">02</div>
+            <h3 class="concept__title">Modern Editoryal</h3>
+            <p class="concept__desc">
+              Tipografi odaklı, çağdaş ve editoryal. Sıcak kırık beyaz zeminler, ince çizgiler ve
+              asimetrik kompozisyonlar; sakin ama karakterli bir görsel dil.
+            </p>
+
+            <!-- REPLACE: Concept 02 brand colours -->
+            <ul class="palette" aria-label="Konsept 02 renk paleti">
+              <li class="swatch" style="--sw:#FAF8F5" data-hex="#FAF8F5"><span class="sr-only">#FAF8F5</span></li>
+              <li class="swatch" style="--sw:#1D5C6B" data-hex="#1D5C6B"><span class="sr-only">#1D5C6B</span></li>
+              <li class="swatch" style="--sw:#55524C" data-hex="#55524C"><span class="sr-only">#55524C</span></li>
+              <li class="swatch" style="--sw:#E4DED5" data-hex="#E4DED5"><span class="sr-only">#E4DED5</span></li>
+            </ul>
+
+            <p class="concept__type">Tipografi · Fraunces + Karla</p>
+
+            <a class="btn-primary" href="02-modern-editorial/index.html">
+              <span>Demoyu Aç</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
+            </a>
+          </div>
+        </li>
+
+        <!-- ---------- 03 — ÇAĞDAŞ GÜVEN ---------- -->
+        <li class="concept" data-reveal style="--d:220ms">
+          <div class="concept__preview">
+            <div class="frame">
+              <div class="frame__bar">
+                <span class="frame__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="frame__url">cevliksigorta.com</span>
+              </div>
+
+              <!-- CSS-drawn miniature of concept 03 homepage -->
+              <div class="mini mini--3" aria-hidden="true">
+                <div class="mini__head">
+                  <span class="mini__logo"><i class="mini__mark"></i><span class="mini__name">Çevlik Sigorta</span></span>
+                  <span class="mini__nav"><em>Ana Sayfa</em><em>Kurumsal</em><em>Sigortalar</em><em>İletişim</em></span>
+                  <span class="mini__cta">Teklif Al</span>
+                </div>
+                <div class="mini__hero">
+                  <div class="mini__photo" style="background-image:url('assets/gateway/office-building.jpg')"></div>
+                  <div class="mini__scrim"></div>
+                  <div class="mini__copy">
+                    <span class="mini__h">Güvenin yeni yüzü, 2002'den bugüne.</span>
+                    <span class="mini__p">Tüm branşlarda acentelik ve ihtiyaca özel poliçe.</span>
+                    <span class="mini__btn">Online Teklif Al</span>
+                  </div>
+                </div>
+                <div class="mini__row">
+                  <span class="mini__card"><b>Eviniz İçin</b><i></i></span>
+                  <span class="mini__card"><b>Aracınız İçin</b><i></i></span>
+                  <span class="mini__card"><b>İşyeriniz İçin</b><i></i></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="concept__body">
+            <div class="concept__num">03</div>
+            <h3 class="concept__title">Çağdaş Güven</h3>
+            <p class="concept__desc">
+              Premium finans estetiği. Derin lacivert yüzeyler, seçili koyu hero ve footer alanları,
+              rafine tipografi ve güçlü görsel hiyerarşi.
+            </p>
+
+            <!-- REPLACE: Concept 03 brand colours -->
+            <ul class="palette" aria-label="Konsept 03 renk paleti">
+              <li class="swatch" style="--sw:#0B2436" data-hex="#0B2436"><span class="sr-only">#0B2436</span></li>
+              <li class="swatch" style="--sw:#2FA3B4" data-hex="#2FA3B4"><span class="sr-only">#2FA3B4</span></li>
+              <li class="swatch" style="--sw:#F7F9FA" data-hex="#F7F9FA"><span class="sr-only">#F7F9FA</span></li>
+              <li class="swatch" style="--sw:#123049" data-hex="#123049"><span class="sr-only">#123049</span></li>
+            </ul>
+
+            <p class="concept__type">Tipografi · Sora + DM Sans</p>
+
+            <a class="btn-primary" href="03-contemporary-trust/index.html">
+              <span>Demoyu Aç</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
+            </a>
+          </div>
+        </li>
+
+      </ol>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============================= FOOTER ============================= -->
+<footer class="gate-foot">
+  <div class="wrap gate-foot__inner">
+    <p class="gate-foot__note">
+      Hazırlanan konseptler vitrin amaçlıdır. Tüm metinler ve iletişim bilgileri
+      orijinal kurumsal bilgilerden alınmıştır.
+    </p>
+    <p class="gate-foot__copy">© 2002–2026 Çevlik Sigorta Aracılık Hizmetleri Ltd. Şti.</p>
+  </div>
+</footer>
+
+<script src="gateway.js" defer></script>
+</body>
+</html>

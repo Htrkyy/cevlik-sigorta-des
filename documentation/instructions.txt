@@ -1,0 +1,61 @@
+Çevlik Sigorta — Website Redesign — Quick Instructions
+======================================================
+
+Documentation website: documentation/index.html
+(Open it in a browser from the project root.)
+
+1. INSTALLATION
+   - No install, no build. Double-click index.html at the project root (opens the gateway showcase).
+   - Works directly from file://. Optional, for best reliability serve over a local static server:
+       npx serve     or     python -m http.server
+   - The three concepts are folders: 01-corporate-classic/ , 02-modern-editorial/ , 03-contemporary-trust/
+
+2. FILE STRUCTURE
+   - Root: index.html, gateway.css, gateway.js, cevliklogo.svg/.png, assets/gateway/
+   - Each concept: index.html, about.html, references.html, contact.html, quote.html,
+     css/style.css, js/main.js, assets/img/, services/ (10 pages), info/ (4 pages)
+   - Every image is stored locally inside each concept's assets/img/. documentation/ holds this guide.
+
+3. LOGO
+   - Replace assets/img/cevliklogo.svg (and the .png copy) inside each concept folder you use.
+   - Keep the original aspect ratio. Find the spot via the comment: <!-- REPLACE: Company logo -->
+   - Same filenames = no HTML change needed.
+
+4. COLORS
+   - Tokens live in each concept's css/style.css in two blocks: :root (light) and [data-theme="dark"] (dark).
+   - Update BOTH blocks together — the dark theme is a separate designed palette.
+   - Concept 01: --navy, --navy-600, --navy-050, --teal, --teal-600, --slate, --ink, --bg, --surface,
+     --surface-2, --border, --heading, --text, --muted, --focus, --success, --danger
+   - Concept 02: --bg, --bg-alt, --surface, --surface-inset, --ink, --text, --muted, --line, --line-strong,
+     --accent, --accent-ink, --accent-soft, --logo-teal, --logo-slate
+   - Concept 03: --navy, --navy-deep, --panel-dark, --accent, --accent-hover, --accent-soft, --accent-ring,
+     --bg-page, --bg-alt, --bg-elev, --bg-inset, --border, --border-strong, --ink, --body, --muted,
+     --band-bg, --band-text, --band-muted, --footer-bg
+   - Change only values; components reference these variables site-wide.
+
+5. FONTS
+   - Google Fonts load via <link> in each page's <head> (comment: <!-- REPLACE: fonts -->).
+   - Also update the font CSS variables AND their fallback stacks in css/style.css.
+   - Concept 01: --font-head (Libre Franklin), --font-body (IBM Plex Sans)
+   - Concept 02: --font-display (Fraunces), --font-body (Karla)
+   - Concept 03: --font-head (Sora), --font-body (DM Sans)
+   - Keep a generic family (serif/sans-serif) at the end of every stack.
+
+6. IMAGES
+   - Photos live in each concept's assets/img/. Keep the same filenames (no HTML edit) or update the src.
+   - Keep the same aspect ratio; keep loading="lazy" on below-the-fold images; always set alt text.
+
+7. LIBRARIES
+   - None. No frameworks, no build tools, no bundlers, no npm dependencies.
+   - Only external resource: Google Fonts <link> (optional; falls back to local stacks).
+   - JavaScript is vanilla: IntersectionObserver for reveals, localStorage for the theme.
+
+8. DARK MODE
+   - Theme stored in localStorage under key: cs-theme ("light" or "dark"); toggle in js/main.js.
+   - With no saved value, the initial theme follows prefers-color-scheme.
+   - An inline anti-FOUC script in each page's <head> sets data-theme before first paint.
+
+9. FORM ENDPOINT
+   - Forms are front-end only; no data is sent in the demo.
+   - Find the comment: <!-- REPLACE: Contact form endpoint --> in contact.html / quote.html.
+   - Set the form action/method to your endpoint and adjust the submit handler in js/main.js.

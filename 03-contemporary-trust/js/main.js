@@ -1,0 +1,247 @@
+/* ==========================================================================
+   Çevlik Sigorta — Concept 03 "Contemporary Trust"
+   Vanilla JS, no dependencies. Loaded with `defer` on every page.
+   All code comments in English.
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  var root = document.documentElement;
+
+  /* REPLACE: Theme tokens / brand colors */
+  /* ----------------------------------------------------------------------
+     THEME TOGGLE
+     The actual data-theme value is set before first paint by the inline
+     bootstrap script in <head>; here we only wire up the button.
+     ---------------------------------------------------------------------- */
+  var themeToggles = document.querySelectorAll('.theme-toggle');
+
+  function applyTheme(theme) {
+    var isDark = theme === 'dark';
+    root.setAttribute('data-theme', theme);
+    themeToggles.forEach(function (btn) {
+      btn.setAttribute('aria-pressed', String(isDark));
+      btn.setAttribute('aria-label', isDark ? 'Açık temaya geç' : 'Karanlık temaya geç');
+    });
+  }
+
+  themeToggles.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem('cs-theme', next); } catch (e) { /* storage blocked */ }
+      applyTheme(next);
+    });
+  });
+
+  applyTheme(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+
+  /* ----------------------------------------------------------------------
+     HEADER: solid on scroll + back-to-top visibility
+     ---------------------------------------------------------------------- */
+  var header = document.getElementById('siteHeader');
+  var toTop = document.querySelector('.to-top');
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function onScroll() {
+    var y = window.scrollY || window.pageYOffset || 0;
+    if (header) header.classList.toggle('is-scrolled', y > 24);
+    if (toTop) toTop.classList.toggle('is-visible', y > 620);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  if (toTop) {
+    toTop.addEventListener('click', function () {
+      window.scrollTo({ top: 0, left: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
+  }
+
+  /* ----------------------------------------------------------------------
+     MOBILE NAVIGATION DRAWER
+     ---------------------------------------------------------------------- */
+  var nav = document.getElementById('primaryNav');
+  var menuToggle = document.querySelector('.menu-toggle');
+  var backdrop = document.createElement('div');
+  backdrop.className = 'nav-backdrop';
+  backdrop.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(backdrop);
+
+  function setNav(open) {
+    if (!nav || !menuToggle) return;
+    nav.classList.toggle('is-open', open);
+    backdrop.classList.toggle('is-open', open);
+    menuToggle.setAttribute('aria-expanded', String(open));
+    menuToggle.setAttribute('aria-label', open ? 'Menüyü kapat' : 'Menüyü aç');
+    document.body.classList.toggle('is-locked', open);
+  }
+
+  if (menuToggle) {
+    menuToggle.addEventListener('click', function () {
+      setNav(!nav.classList.contains('is-open'));
+    });
+  }
+  backdrop.addEventListener('click', function () { setNav(false); });
+
+  /* ----------------------------------------------------------------------
+     DROPDOWNS (click / keyboard). Esc closes, outside click closes.
+     ---------------------------------------------------------------------- */
+  var dropdownItems = Array.prototype.slice.call(document.querySelectorAll('.has-dropdown'));
+
+  function closeDropdowns(except) {
+    dropdownItems.forEach(function (item) {
+      if (item === except) return;
+      item.classList.remove('is-open');
+      var trigger = item.querySelector('.nav-trigger');
+      if (trigger) trigger.setAttribute('aria-expanded', 'false');
+    });
+  }
+
+  dropdownItems.forEach(function (item) {
+    var trigger = item.querySelector('.nav-trigger');
+    if (!trigger) return;
+    trigger.addEventListener('click', function (e) {
+      e.preventDefault();
+      var willOpen = !item.classList.contains('is-open');
+      closeDropdowns(item);
+      item.classList.toggle('is-open', willOpen);
+      trigger.setAttribute('aria-expanded', String(willOpen));
+    });
+  });
+
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('.has-dropdown')) closeDropdowns(null);
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      closeDropdowns(null);
+      if (nav && nav.classList.contains('is-open')) {
+        setNav(false);
+        if (menuToggle) menuToggle.focus();
+      }
+    }
+  });
+
+  /* Close the drawer when an in-menu link is chosen */
+  if (nav) {
+    nav.addEventListener('click', function (e) {
+      var link = e.target.closest('a');
+      if (link && window.matchMedia('(max-width: 1024px)').matches) setNav(false);
+    });
+  }
+
+  /* ----------------------------------------------------------------------
+     SCROLL REVEALS — progressive enhancement, staggered per group.
+     Content is visible when JS is disabled (the `.js` class gates hiding).
+     ---------------------------------------------------------------------- */
+  document.querySelectorAll('[data-stagger]').forEach(function (group) {
+    Array.prototype.slice.call(group.children).forEach(function (child, i) {
+      child.classList.add('reveal');
+      child.style.setProperty('--reveal-delay', Math.min(i * 70, 420) + 'ms');
+    });
+  });
+
+  var revealEls = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { root: null, rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    revealEls.forEach(function (el) { io.observe(el); });
+  }
+
+  /* REPLACE: Contact form endpoint */
+  /* ----------------------------------------------------------------------
+     FORMS — front-end validation only.
+     Nothing is ever transmitted. We never claim the message was sent.
+     ---------------------------------------------------------------------- */
+  document.querySelectorAll('form[data-validate]').forEach(function (form) {
+    var status = form.querySelector('.form-status');
+    var successPanel = form.parentElement
+      ? form.parentElement.querySelector('[data-form-success]')
+      : null;
+    var fields = Array.prototype.slice.call(form.querySelectorAll('input, select, textarea'));
+
+    function errorEl(el) {
+      return el.id ? document.getElementById(el.id + '-error') : null;
+    }
+
+    function validate(el) {
+      var value = (el.value || '').trim();
+      var msg = '';
+
+      if (el.type === 'checkbox') {
+        if (el.required && !el.checked) {
+          msg = el.dataset.error || 'Devam etmek için bu onayı işaretlemeniz gerekmektedir.';
+        }
+      } else if (el.required && !value) {
+        msg = el.dataset.error || 'Bu alan zorunludur.';
+      } else if (el.type === 'email' && value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+        msg = 'Geçerli bir e-posta adresi girin.';
+      } else if (el.type === 'tel' && value && value.replace(/\D/g, '').length < 10) {
+        msg = 'Geçerli bir telefon numarası girin.';
+      }
+
+      var err = errorEl(el);
+      if (msg) {
+        el.setAttribute('aria-invalid', 'true');
+        if (err) {
+          err.textContent = msg;
+          el.setAttribute('aria-describedby', err.id);
+        }
+      } else {
+        el.removeAttribute('aria-invalid');
+        if (err) err.textContent = '';
+      }
+      return !msg;
+    }
+
+    fields.forEach(function (el) {
+      el.addEventListener('blur', function () { validate(el); });
+      el.addEventListener('input', function () {
+        if (el.getAttribute('aria-invalid') === 'true') validate(el);
+      });
+      el.addEventListener('change', function () {
+        if (el.getAttribute('aria-invalid') === 'true') validate(el);
+      });
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var ok = true;
+      var firstInvalid = null;
+
+      fields.forEach(function (el) {
+        if (!validate(el) && !firstInvalid) firstInvalid = el;
+        if (el.getAttribute('aria-invalid') === 'true') ok = false;
+      });
+
+      if (!ok) {
+        if (status) {
+          status.dataset.state = 'err';
+          status.textContent = 'Lütfen işaretli alanları kontrol edin.';
+        }
+        if (firstInvalid) firstInvalid.focus();
+        return;
+      }
+
+      if (status) {
+        status.dataset.state = 'ok';
+        status.textContent = '';
+      }
+      form.hidden = true;
+      if (successPanel) {
+        successPanel.hidden = false;
+        successPanel.setAttribute('tabindex', '-1');
+        successPanel.focus();
+      }
+    });
+  });
+})();

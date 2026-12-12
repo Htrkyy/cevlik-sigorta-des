@@ -1,0 +1,560 @@
+/* =========================================================================
+   ÇEVLİK SİGORTA — GATEWAY / CONCEPT SELECTION SHOWCASE
+   A design-studio style presentation page (not the insurance site itself).
+   ========================================================================= */
+
+/* -------------------------------------------------------------------------
+   1. Design tokens
+   REPLACE: Theme tokens / brand colours
+   Brand pulled from cevliklogo.svg: #0C5873 (deep teal-navy), #319BAA
+   (petroleum), #648295 (slate).
+   ------------------------------------------------------------------------- */
+:root {
+  --bg:            #FAF9F7;
+  --bg-elev:       #FFFFFF;
+  --surface:       #FFFFFF;
+  --text:          #14181C;
+  --text-muted:    #626A72;
+  --text-faint:    #9AA1A8;
+
+  --border:        #E7E3DD;
+  --border-strong: #D3CCC2;
+
+  --accent:        #0C5873;
+  --accent-2:      #319BAA;
+  --slate:         #648295;
+
+  --shadow-sm: 0 1px 2px rgba(18, 24, 30, .05);
+  --shadow-md: 0 1px 2px rgba(18, 24, 30, .04), 0 12px 30px -18px rgba(18, 24, 30, .35);
+  --shadow-lg: 0 2px 4px rgba(18, 24, 30, .05), 0 28px 60px -28px rgba(18, 24, 30, .40);
+
+  --frame-chrome: #F2EFEA;
+
+  /* REPLACE: Gateway fonts (Instrument Sans + DM Sans) */
+  --font-head: "Instrument Sans", "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-body: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+
+  --radius-sm: 8px;
+  --radius:    14px;
+  --radius-lg: 20px;
+
+  --wrap: 1240px;
+  --ease: cubic-bezier(.22, .61, .36, 1);
+}
+
+[data-theme="dark"] {
+  --bg:            #0C1116;
+  --bg-elev:       #151C23;
+  --surface:       #141B22;
+  --text:          #EEF3F5;
+  --text-muted:    #9FAAB2;
+  --text-faint:    #6E7A83;
+
+  --border:        #232E36;
+  --border-strong: #35434D;
+
+  --accent:        #46BCCB;
+  --accent-2:      #319BAA;
+  --slate:         #8AA3B4;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .5);
+  --shadow-md: 0 1px 2px rgba(0, 0, 0, .5), 0 16px 34px -20px rgba(0, 0, 0, .8);
+  --shadow-lg: 0 2px 4px rgba(0, 0, 0, .5), 0 34px 68px -30px rgba(0, 0, 0, .85);
+
+  --frame-chrome: #1B242C;
+}
+
+/* -------------------------------------------------------------------------
+   2. Base
+   ------------------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background-color .25s var(--ease), color .25s var(--ease);
+}
+
+img { max-width: 100%; display: block; }
+
+a { color: inherit; }
+
+h1, h2, h3 { font-family: var(--font-head); font-weight: 600; line-height: 1.12; margin: 0; }
+
+.wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+.skip-link {
+  position: absolute; left: 16px; top: -60px; z-index: 200;
+  background: var(--text); color: var(--bg);
+  padding: 10px 16px; border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+  text-decoration: none; font-size: 14px; font-weight: 500;
+  transition: top .2s var(--ease);
+}
+.skip-link:focus { top: 0; }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+/* -------------------------------------------------------------------------
+   3. Header
+   ------------------------------------------------------------------------- */
+.gate-head {
+  background: var(--bg);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  backdrop-filter: saturate(140%) blur(10px);
+  -webkit-backdrop-filter: saturate(140%) blur(10px);
+}
+
+.gate-head__inner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px;
+  min-height: 68px;
+  padding-top: 12px; padding-bottom: 12px;
+}
+
+.gate-brand { display: inline-flex; align-items: center; text-decoration: none; }
+.gate-brand__logo { height: 46px; width: auto; transition: transform .35s var(--ease), filter .35s var(--ease); }
+.gate-brand:hover .gate-brand__logo,
+.gate-brand:focus-visible .gate-brand__logo { transform: translateY(-3px); filter: drop-shadow(0 6px 12px rgba(12, 34, 52, .22)); }
+
+.gate-head__right { display: flex; align-items: center; gap: 16px; }
+
+.gate-head__tag {
+  font-size: 11.5px; letter-spacing: .13em; text-transform: uppercase;
+  color: var(--text-faint); font-weight: 500;
+}
+
+.theme-toggle {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color .18s var(--ease), color .18s var(--ease), transform .18s var(--ease);
+}
+.theme-toggle:hover { border-color: var(--border-strong); color: var(--accent); transform: translateY(-1px); }
+.theme-toggle .ico { width: 18px; height: 18px; }
+.theme-toggle .ico path, .theme-toggle .ico circle { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+.theme-toggle .ico--moon { display: none; }
+[data-theme="dark"] .theme-toggle .ico--sun { display: none; }
+[data-theme="dark"] .theme-toggle .ico--moon { display: block; }
+
+/* -------------------------------------------------------------------------
+   4. Intro
+   ------------------------------------------------------------------------- */
+.intro { padding: 76px 0 20px; }
+
+.eyebrow {
+  margin: 0 0 20px;
+  font-size: 12px; letter-spacing: .2em; text-transform: uppercase;
+  font-weight: 600; color: var(--accent);
+  display: inline-flex; align-items: center; gap: 12px;
+}
+.eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--accent); opacity: .55; }
+
+.intro__title {
+  font-size: clamp(2rem, 1.3rem + 3.1vw, 3.5rem);
+  letter-spacing: -.025em;
+  font-weight: 600;
+  max-width: 36ch;
+  text-wrap: balance;
+}
+
+.intro__lead {
+  margin: 24px 0 0;
+  max-width: 62ch;
+  font-size: clamp(1rem, .95rem + .25vw, 1.125rem);
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+.intro__meta {
+  margin: 28px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  max-width: 62ch;
+  font-size: 13.5px;
+  color: var(--text-faint);
+  letter-spacing: .01em;
+}
+
+/* -------------------------------------------------------------------------
+   5. Concepts grid
+   ------------------------------------------------------------------------- */
+.concepts { padding: 44px 0 88px; }
+
+.grid {
+  list-style: none;
+  margin: 0; padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+}
+@media (min-width: 720px)  { .grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1080px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+
+/* --- Concept card --- */
+.concept {
+  position: relative;                 /* anchor for the stretched link */
+  display: flex; flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 14px 14px 22px;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: transform .23s var(--ease), border-color .23s var(--ease), box-shadow .23s var(--ease);
+}
+.concept:hover,
+.concept:focus-within {
+  transform: translateY(-5px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-lg);
+}
+
+.concept__preview { margin-bottom: 24px; }
+.concept__body { padding: 0 8px; display: flex; flex-direction: column; flex: 1 1 auto; }
+
+.concept__num {
+  font-family: var(--font-head);
+  font-size: 13px; font-weight: 700; letter-spacing: .16em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 8px;
+}
+
+.concept__title {
+  font-size: clamp(1.25rem, 1.1rem + .5vw, 1.5rem);
+  letter-spacing: -.015em;
+  margin-bottom: 12px;
+}
+
+.concept__desc {
+  margin: 0 0 22px;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--text-muted);
+}
+
+/* Palette swatches */
+.palette {
+  list-style: none; margin: 0 0 18px; padding: 0;
+  display: flex; gap: 9px;
+  position: relative; z-index: 2;       /* keep tooltips above the stretched link */
+}
+.swatch {
+  position: relative;
+  width: 26px; height: 26px;
+  border-radius: 7px;
+  background: var(--sw);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .12);
+}
+[data-theme="dark"] .swatch { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16); }
+
+.swatch::after {
+  content: attr(data-hex);
+  position: absolute; left: 50%; bottom: calc(100% + 8px);
+  transform: translate(-50%, 4px);
+  background: var(--text); color: var(--bg);
+  font-size: 11px; font-weight: 500; letter-spacing: .02em;
+  padding: 4px 8px; border-radius: 6px;
+  white-space: nowrap;
+  opacity: 0; pointer-events: none;
+  transition: opacity .16s var(--ease), transform .16s var(--ease);
+  z-index: 5;
+}
+.swatch:hover::after { opacity: 1; transform: translate(-50%, 0); }
+
+.concept__type {
+  margin: 0 0 22px;
+  font-size: 12.5px;
+  letter-spacing: .02em;
+  color: var(--text-faint);
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+/* Primary button / stretched link */
+.btn-primary {
+  margin-top: auto;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  align-self: flex-start;
+  padding: 12px 22px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 999px;
+  font-family: var(--font-head);
+  font-size: 14.5px; font-weight: 600; letter-spacing: .01em;
+  text-decoration: none;
+  transition: background-color .18s var(--ease), transform .18s var(--ease), box-shadow .18s var(--ease);
+}
+[data-theme="dark"] .btn-primary { color: #06222A; }
+
+.btn-primary svg {
+  width: 17px; height: 17px;
+  fill: none; stroke: currentColor; stroke-width: 1.9;
+  stroke-linecap: round; stroke-linejoin: round;
+  transition: transform .18s var(--ease);
+}
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 10px 24px -12px var(--accent); }
+.btn-primary:hover svg { transform: translateX(3px); }
+
+/* Whole card becomes clickable, while the button stays a real <a> */
+.btn-primary::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: var(--radius-lg); }
+.btn-primary:focus-visible { outline-offset: 4px; }
+
+/* -------------------------------------------------------------------------
+   6. Browser frame + CSS-drawn concept miniatures
+   The frame is a size container, so each miniature scales proportionally
+   at every breakpoint (values below are expressed in `em` off the `.mini`
+   font-size, which in turn is derived from `cqw`).
+   ------------------------------------------------------------------------- */
+.frame {
+  container-type: inline-size;
+  border: 1px solid var(--border);
+  background: var(--frame-chrome);
+  border-radius: var(--radius) var(--radius) 10px 10px;
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+.frame__bar { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-bottom: 1px solid var(--border); }
+.frame__dots { display: inline-flex; gap: 5px; flex: none; }
+.frame__dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--border-strong); display: block; }
+.frame__url {
+  flex: 0 1 auto;
+  font-size: 10.5px; letter-spacing: .02em;
+  color: var(--text-faint);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 3px 10px;
+  margin: 0 auto;
+  max-width: 200px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+/* --- Shared miniature scaffold (em-based, scales with the frame) --- */
+.mini {
+  display: flex; flex-direction: column;
+  aspect-ratio: 4 / 3;
+  font-size: 12px;                 /* fallback if container units are unsupported */
+  font-size: 3.4cqw;
+  background: var(--c-bg);
+  color: var(--c-ink);
+  font-family: var(--c-font-body);
+  line-height: 1.4;
+  overflow: hidden;
+}
+
+.mini__head {
+  display: flex; align-items: center; gap: .58em;
+  padding: .75em .92em;
+  background: var(--c-head);
+  border-bottom: 1px solid var(--c-border);
+}
+.mini__logo { display: inline-flex; align-items: center; gap: .5em; flex: none; }
+.mini__mark { width: 1.08em; height: 1.08em; flex: none; background: var(--c-accent); clip-path: polygon(0 100%, 42% 0, 100% 100%); }
+.mini__name {
+  font-family: var(--c-font-head);
+  font-size: .75em; font-weight: 700; letter-spacing: -.01em;
+  color: var(--c-ink); white-space: nowrap;
+}
+.mini__nav { display: inline-flex; gap: .58em; margin-left: auto; }
+.mini__nav em { font-style: normal; font-size: .583em; font-weight: 500; color: var(--c-muted); white-space: nowrap; }
+.mini__cta {
+  flex: none;
+  font-size: .583em; font-weight: 600;
+  color: var(--c-cta-ink); background: var(--c-accent);
+  padding: .33em .67em; border-radius: .25em;
+  white-space: nowrap;
+}
+
+.mini__hero {
+  position: relative; flex: 1 1 auto; min-height: 0;
+  display: flex; align-items: center;
+  padding: 1.33em;
+  background: var(--c-hero-bg);
+  overflow: hidden;
+}
+.mini__photo { position: absolute; inset: 0; background-size: cover; background-position: center; }
+.mini__scrim { position: absolute; inset: 0; background: var(--c-scrim); }
+
+.mini__copy {
+  position: relative; z-index: 2;
+  display: flex; flex-direction: column; gap: .58em;
+  width: 64%;
+}
+.mini__h {
+  font-family: var(--c-font-head);
+  font-size: 1.25em; font-weight: 700; line-height: 1.14;
+  letter-spacing: -.015em;
+  color: var(--c-hero-ink);
+  text-wrap: balance;
+}
+.mini__p { font-size: .667em; line-height: 1.45; color: var(--c-hero-p); max-width: 30ch; }
+.mini__btn {
+  align-self: flex-start;
+  margin-top: .33em;
+  font-size: .667em; font-weight: 600;
+  color: var(--c-cta-ink); background: var(--c-accent);
+  padding: .42em .92em; border-radius: .25em;
+}
+
+.mini__row {
+  display: flex; gap: .67em;
+  padding: 1em 1.08em 1.17em;
+  background: var(--c-bg);
+  border-top: 1px solid var(--c-border);
+}
+.mini__card {
+  flex: 1 1 0; min-width: 0;
+  background: var(--c-card);
+  border: 1px solid var(--c-border);
+  border-radius: .42em;
+  padding: .67em .75em .75em;
+  display: flex; flex-direction: column; gap: .5em;
+}
+.mini__card b {
+  font-family: var(--c-font-head);
+  font-size: .708em; font-weight: 600; letter-spacing: -.005em;
+  color: var(--c-ink);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.mini__card i { display: block; height: .33em; width: 78%; border-radius: .25em; background: var(--c-muted); opacity: .32; }
+
+/* =========================================================================
+   Concept 01 — Kurumsal Klasik
+   palette: #103C5A #2C8A9A #5A6B7A #F4F7F9 · Libre Franklin + IBM Plex Sans
+   ========================================================================= */
+.mini--1 {
+  --c-bg:        #FFFFFF;
+  --c-head:      #FFFFFF;
+  --c-border:    #E1E8EE;
+  --c-ink:       #103C5A;
+  --c-muted:     #5A6B7A;
+  --c-accent:    #103C5A;
+  --c-hero-bg:   #F4F7F9;
+  --c-scrim:     linear-gradient(90deg, rgba(16, 60, 90, .94) 0%, rgba(16, 60, 90, .78) 46%, rgba(16, 60, 90, .22) 100%);
+  --c-card:      #F4F7F9;
+  --c-hero-ink:  #FFFFFF;
+  --c-hero-p:    rgba(255, 255, 255, .80);
+  --c-cta-ink:   #FFFFFF;
+  --c-font-head: "Libre Franklin", "Instrument Sans", system-ui, sans-serif;
+  --c-font-body: "IBM Plex Sans", "DM Sans", system-ui, sans-serif;
+}
+
+/* =========================================================================
+   Concept 02 — Modern Editoryal
+   palette: #FAF8F5 #1D5C6B #55524C #E4DED5 · Fraunces + Karla
+   ========================================================================= */
+.mini--2 {
+  --c-bg:        #FAF8F5;
+  --c-head:      #FAF8F5;
+  --c-border:    #E4DED5;
+  --c-ink:       #1D5C6B;
+  --c-muted:     #55524C;
+  --c-accent:    #1D5C6B;
+  --c-hero-bg:   #FAF8F5;
+  --c-scrim:     none;
+  --c-card:      #FAF8F5;
+  --c-hero-ink:  #1D5C6B;
+  --c-hero-p:    #55524C;
+  --c-cta-ink:   #FAF8F5;
+  --c-font-head: "Fraunces", Georgia, "Times New Roman", serif;
+  --c-font-body: "Karla", system-ui, sans-serif;
+}
+/* Editorial: asymmetric composition — copy left, framed photo right, hairline rules */
+.mini--2 .mini__nav em { text-transform: uppercase; letter-spacing: .08em; font-size: .5em; }
+.mini--2 .mini__cta { background: transparent; color: var(--c-ink); padding: 0; border-bottom: 1px solid var(--c-ink); border-radius: 0; }
+.mini--2 .mini__hero { align-items: stretch; gap: 1.17em; }
+.mini--2 .mini__photo { position: relative; inset: auto; order: 2; width: 40%; flex: none; border: 1px solid var(--c-border); }
+.mini--2 .mini__scrim { display: none; }
+.mini--2 .mini__copy { order: 1; width: auto; flex: 1 1 auto; justify-content: center; gap: .67em; }
+.mini--2 .mini__h { font-size: 1.33em; font-weight: 500; line-height: 1.18; }
+.mini--2 .mini__card { background: transparent; border-radius: 0; }
+.mini--2 .mini__mark { clip-path: none; border-radius: 0; }
+
+/* =========================================================================
+   Concept 03 — Çağdaş Güven
+   palette: #0B2436 #2FA3B4 #F7F9FA #123049 · Sora + DM Sans
+   ========================================================================= */
+.mini--3 {
+  --c-bg:        #0B2436;
+  --c-head:      #0B2436;
+  --c-border:    #1C3A50;
+  --c-ink:       #F7F9FA;
+  --c-muted:     #C6D6DF;
+  --c-accent:    #2FA3B4;
+  --c-hero-bg:   #0B2436;
+  --c-scrim:     linear-gradient(90deg, rgba(11, 36, 54, .97) 0%, rgba(11, 36, 54, .82) 44%, rgba(11, 36, 54, .08) 100%);
+  --c-card:      #123049;
+  --c-hero-ink:  #F7F9FA;
+  --c-hero-p:    rgba(247, 249, 250, .74);
+  --c-cta-ink:   #06222A;
+  --c-font-head: "Sora", system-ui, sans-serif;
+  --c-font-body: "DM Sans", system-ui, sans-serif;
+}
+
+/* -------------------------------------------------------------------------
+   7. Footer
+   ------------------------------------------------------------------------- */
+.gate-foot { border-top: 1px solid var(--border); padding: 40px 0 52px; background: var(--bg-elev); }
+.gate-foot__inner { display: flex; flex-direction: column; gap: 10px; }
+.gate-foot__note { margin: 0; max-width: 74ch; font-size: 13.5px; line-height: 1.65; color: var(--text-muted); }
+.gate-foot__copy { margin: 0; font-size: 12.5px; color: var(--text-faint); letter-spacing: .01em; }
+@media (min-width: 860px) {
+  .gate-foot__inner { flex-direction: row; align-items: baseline; justify-content: space-between; gap: 40px; }
+}
+
+/* -------------------------------------------------------------------------
+   8. Scroll reveal (progressive enhancement — content visible without JS)
+   ------------------------------------------------------------------------- */
+.js-enabled [data-reveal] { opacity: 0; transform: translateY(16px); }
+.js-enabled [data-reveal].is-visible {
+  opacity: 1; transform: none;
+  transition: opacity .5s var(--ease) var(--d, 0ms), transform .5s var(--ease) var(--d, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js-enabled [data-reveal],
+  .js-enabled [data-reveal].is-visible { opacity: 1; transform: none; transition: none; }
+  .concept, .btn-primary, .btn-primary svg, .theme-toggle { transition: none; }
+  .concept:hover, .concept:focus-within { transform: none; }
+  .gate-brand__logo { transition: none; }
+  .gate-brand:hover .gate-brand__logo,
+  .gate-brand:focus-visible .gate-brand__logo { transform: none; filter: none; }
+}
+
+/* -------------------------------------------------------------------------
+   9. Small-screen refinements
+   ------------------------------------------------------------------------- */
+@media (max-width: 520px) {
+  .wrap { padding: 0 18px; }
+  .intro { padding-top: 52px; }
+  .gate-head__tag { display: none; }
+  .frame__url { max-width: 140px; }
+}
