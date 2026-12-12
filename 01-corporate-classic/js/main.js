@@ -341,15 +341,22 @@
       }
       if (submitBtn) submitBtn.disabled = true;
 
-      // Formspree AJAX Submission
-      var endpoint = form.getAttribute('action');
-      fetch(endpoint, {
+      // Web3Forms AJAX Submission
+      var formData = new FormData(form);
+      var object = Object.fromEntries(formData);
+      var json = JSON.stringify(object);
+
+      fetch('https://api.web3forms.com/submit', {
         method: 'POST',
-        headers: { 'Accept': 'application/json' },
-        body: new FormData(form)
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: json
       })
-      .then(function(res) {
-        if (res.ok) {
+      .then(function(res) { return res.json(); })
+      .then(function(data) {
+        if (data.success) {
           if (status) {
             status.dataset.state = 'ok';
             status.textContent = '';
@@ -361,10 +368,10 @@
             successPanel.focus();
           }
         } else {
-          throw new Error('Server error');
+          throw new Error(data.message || 'Server error');
         }
       })
-      .catch(function() {
+      .catch(function(error) {
         if (submitBtn) submitBtn.disabled = false;
         if (status) {
           status.dataset.state = 'err';
