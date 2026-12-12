@@ -320,9 +320,51 @@
     });
 
     form.addEventListener('submit', function (e) {
-      // Native POST mode: let browser handle submission.
-      // Validation is handled by HTML5 'required' attributes.
-      return;
+      e.preventDefault();
+      var ok = true;
+      var firstInvalid = null;
+
+      fields.forEach(function (el) {
+        if (!validate(el) && !firstInvalid) firstInvalid = el;
+        if (el.getAttribute('aria-invalid') === 'true') ok = false;
+      });
+
+      if (!ok) {
+        if (status) {
+          status.dataset.state = 'err';
+          status.textContent = 'Lütfen işaretli alanları kontrol edin.';
+        }
+        if (firstInvalid) firstInvalid.focus();
+        return;
+      }
+
+      var submitBtn = form.querySelector('[type="submit"]');
+      if (status) {
+        status.dataset.state = '';
+        status.textContent = 'Gönderiliyor...';
+      }
+      if (submitBtn) submitBtn.disabled = true;
+
+      // EmailJS Sending
+      emailjs.sendForm('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', form)
+        .then(function() {
+          if (status) {
+            status.dataset.state = 'ok';
+            status.textContent = '';
+          }
+          form.hidden = true;
+          if (successPanel) {
+            successPanel.hidden = false;
+            successPanel.setAttribute('tabindex', '-1');
+            successPanel.focus();
+          }
+        }, function(error) {
+          if (submitBtn) submitBtn.disabled = false;
+          if (status) {
+            status.dataset.state = 'err';
+            status.textContent = 'Mesaj gönderilemedi: ' + (error.text || 'Lütfen tekrar deneyin.');
+          }
+        });
     });
   });
 })();
