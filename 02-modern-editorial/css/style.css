@@ -301,7 +301,12 @@ section { padding-block: clamp(3rem, 7vw, 6rem); }
 .site-header.is-scrolled {
   border-bottom-color: var(--line);
   background: color-mix(in srgb, var(--bg) 92%, transparent);
-  backdrop-filter: saturate(140%) blur(6px);
+}
+/* Desktop-only backdrop blur: backdrop-filter creates a containing block for
+   position:fixed descendants, which would break the mobile drawer that lives
+   inside this header (it would be sized to the header instead of the viewport). */
+@media (min-width: 1081px) {
+  .site-header.is-scrolled { backdrop-filter: saturate(140%) blur(6px); }
 }
 
 .header-inner {

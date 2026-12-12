@@ -1182,7 +1182,9 @@ body.nav-open .mobile-nav { transform: translateX(0); visibility: visible; }
   .primary-nav { display: none; }
   .menu-btn { display: inline-flex; }
   .header-phone span.hp-text { display: none; }
-  .header-inner { justify-content: space-between; }
+  .header-inner { justify-content: space-between; gap: 0.75rem; }
+  .brand { min-width: 0; }
+  .brand__text { min-width: 0; }
   .grid--4 { grid-template-columns: repeat(2, 1fr); }
   .services-overview { grid-template-columns: repeat(2, 1fr); }
   .ref-grid { grid-template-columns: repeat(3, 1fr); }
@@ -1213,4 +1215,15 @@ body.nav-open .mobile-nav { transform: translateX(0); visibility: visible; }
 
 @media (max-width: 380px) {
   .ref-grid { grid-template-columns: 1fr; }
+}
+
+/* Keep the compact header inside the viewport on small phones.
+   The phone number and the quote CTA are both available in the mobile drawer. */
+@media (max-width: 640px) {
+  .header-actions .header-phone,
+  .header-actions .btn { display: none; }
+}
+
+@media (max-width: 400px) {
+  .brand__sub { display: none; }
 }
