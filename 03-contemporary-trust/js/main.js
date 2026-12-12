@@ -371,7 +371,9 @@
       }
 
       // FormSubmit AJAX Submission
-      var endpoint = form.getAttribute('action');
+      // The JSON API lives on /ajax/<email>; posting to the plain endpoint
+      // returns HTML, which is why the response could not be parsed before.
+      var endpoint = (form.getAttribute('action') || '').replace('formsubmit.co/', 'formsubmit.co/ajax/');
       fetch(endpoint, {
         method: 'POST',
         headers: { 'Accept': 'application/json' },
@@ -404,7 +406,7 @@
         }
         if (status) {
           status.dataset.state = 'err';
-          status.textContent = 'Mesaj gönderilemedi: ' + (err && err.message ? err.message : 'bilinmeyen hata');
+          status.textContent = 'Mesaj gönderilemedi. Lütfen tekrar deneyin.';
         }
         if (window.console) console.warn('Form gönderimi başarısız:', err);
       });
