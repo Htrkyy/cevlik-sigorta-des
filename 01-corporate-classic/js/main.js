@@ -113,27 +113,38 @@
      4. MOBILE NAVIGATION DRAWER
      ====================================================================== */
   var nav = document.getElementById('primaryNav');
-  var menuToggle = document.querySelector('.menu-toggle');
-  var backdrop = document.createElement('div');
-  backdrop.className = 'nav-backdrop';
-  backdrop.setAttribute('aria-hidden', 'true');
-  document.body.appendChild(backdrop);
+  var menuToggles = document.querySelectorAll('.menu-toggle');
+  var backdrop = document.querySelector('.nav-backdrop');
+
+  if (!backdrop) {
+    backdrop = document.createElement('div');
+    backdrop.className = 'nav-backdrop';
+    backdrop.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(backdrop);
+  }
 
   function setNav(open) {
-    if (!nav || !menuToggle) return;
+    if (!nav) return;
     nav.classList.toggle('is-open', open);
     backdrop.classList.toggle('is-open', open);
-    menuToggle.setAttribute('aria-expanded', String(open));
-    menuToggle.setAttribute('aria-label', open ? 'Menüyü kapat' : 'Menüyü aç');
+    
+    menuToggles.forEach(function(toggle) {
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Menüyü kapat' : 'Menüyü aç');
+    });
+
     document.body.classList.toggle('is-locked', open);
     if (lenis) { if (open) lenis.stop(); else lenis.start(); }
   }
 
-  if (menuToggle) {
-    menuToggle.addEventListener('click', function () {
+  menuToggles.forEach(function(btn) {
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
       setNav(!nav.classList.contains('is-open'));
     });
-  }
+  });
+
   backdrop.addEventListener('click', function () { setNav(false); });
 
   /* ======================================================================

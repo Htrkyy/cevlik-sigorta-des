@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>UNECTIC — Çevlik Sigorta · Tasarım Yönleri</title>
-<meta name="description" content="Çevlik Sigorta web sitesi yenileme projesi için hazırlanan bağımsız tasarım edisyonları. HTML · CSS · vanilla JS.">
+<meta name="description" content="Çevlik Sigorta web sitesi yenileme projesi için hazırlanan bağımsız tasarımlar. HTML · CSS · vanilla JS.">
 
 <!-- REPLACE: favicon -->
 <link rel="icon" type="image/png" href="unecticlogo.png">
@@ -49,7 +49,7 @@
     </a>
 
     <nav class="header-nav" aria-label="Vitrin">
-      <a href="#editions">Edisyonlar</a>
+      <a href="#editions">Tasarımlar</a>
       <a href="#bilgi">Bilgi</a>
     </nav>
   </div>
@@ -60,13 +60,13 @@
   <!-- ============================= HERO ============================= -->
   <section class="hero">
     <div class="wrap">
-      <p class="eyebrow">ÇEVLİK SİGORTA · WEB SİTESİ YENİLEME · 3 EDİSYON</p>
+      <p class="eyebrow">ÇEVLİK SİGORTA · WEB SİTESİ YENİLEME · 3 TASARIM</p>
       <h1 class="hero-title">
         THREE<br>
         <em>pieces</em><span class="dot">.</span>
       </h1>
       <p class="hero-lead">
-        Her edisyon bağımsız ve eksiksiz bir web sitesidir. Birini açın, sistemi
+        Her tasarım bağımsız ve eksiksiz bir web sitesidir. Birini açın, sistemi
         keşfedin, ihtiyacınız olmayanı silin.
       </p>
     </div>
@@ -77,7 +77,7 @@
     <div class="wrap">
       <div class="section-bar">
         <span>01 — 03</span>
-        <span>BİR EDİSYON SEÇİN</span>
+        <span>BİR TASARIM SEÇİN</span>
       </div>
 
       <div class="edition-grid">
@@ -86,7 +86,7 @@
         <article class="edition">
           <div class="edition-media" data-num="01">
             <!-- REPLACE: demo ekran görüntüsü — assets/gateway/01-corporate-classic.jpg -->
-            <img src="assets/gateway/01-corporate-classic.jpg" alt="Kurumsal Klasik edisyonu" loading="lazy" width="800" height="1000">
+            <img src="assets/gateway/01-corporate-classic.png" alt="Kurumsal Klasik tasarımı" loading="lazy" width="800" height="1000">
             <div class="edition-cue">
               <a href="01-corporate-classic/index.html" class="cue-btn">MULTI PAGE</a>
               <a href="01-corporate-classic/onepage.html" class="cue-btn cue-btn--alt">ONE PAGE</a>
@@ -101,16 +101,26 @@
             <a class="btn btn--solid" href="01-corporate-classic/index.html">MULTI PAGE</a>
             <a class="btn btn--ghost" href="01-corporate-classic/onepage.html">ONE PAGE</a>
           </div>
+
+          <div class="edition-downloads">
+            <p class="dl-title">Paketi indir</p>
+            <div class="dl-row">
+              <a class="btn btn--ghost btn--dl" href="downloads/01-corporate-classic-onepage.zip" download>ONE PAGE</a>
+              <a class="btn btn--ghost btn--dl" href="downloads/01-corporate-classic-multipage.zip" download>MULTI PAGE</a>
+              <a class="btn btn--solid btn--dl" href="downloads/01-corporate-classic-otomatik.zip" download>OTOMATİK <span class="badge-rec">ÖNERİLEN</span></a>
+            </div>
+            <p class="dl-hint">Mobilde tek sayfa, masaüstünde çok sayfa açılır — mobilde çok fazla sayfa geçmek karışıklık yapar.</p>
+          </div>
         </article>
 
         <!-- ---------- 02 — MODERN EDİTORYAL ---------- -->
-        <article class="edition is-soon">
+        <article class="edition">
           <div class="edition-media" data-num="02">
             <!-- REPLACE: demo ekran görüntüsü — assets/gateway/02-modern-editorial.jpg -->
-            <img src="assets/gateway/02-modern-editorial.jpg" alt="Modern Editoryal edisyonu" loading="lazy" width="800" height="1000">
-            <span class="edition-badge">YAKINDA</span>
+            <img src="assets/gateway/02-modern-editorial.png" alt="Modern Editoryal tasarımı" loading="lazy" width="800" height="1000">
             <div class="edition-cue">
               <a href="02-modern-editorial/index.html" class="cue-btn">MULTI PAGE</a>
+              <a href="02-modern-editorial/onepage.html" class="cue-btn cue-btn--alt">ONE PAGE</a>
             </div>
           </div>
           <div class="edition-meta">
@@ -120,7 +130,17 @@
           </div>
           <div class="edition-actions">
             <a class="btn btn--solid" href="02-modern-editorial/index.html">MULTI PAGE</a>
-            <a class="btn btn--ghost" href="downloads/02-modern-editorial.zip" download>İNDİR</a>
+            <a class="btn btn--ghost" href="02-modern-editorial/onepage.html">ONE PAGE</a>
+          </div>
+
+          <div class="edition-downloads">
+            <p class="dl-title">Paketi indir</p>
+            <div class="dl-row">
+              <a class="btn btn--ghost btn--dl" href="downloads/02-modern-editorial-onepage.zip" download>ONE PAGE</a>
+              <a class="btn btn--ghost btn--dl" href="downloads/02-modern-editorial-multipage.zip" download>MULTI PAGE</a>
+              <a class="btn btn--solid btn--dl" href="downloads/02-modern-editorial-otomatik.zip" download>OTOMATİK <span class="badge-rec">ÖNERİLEN</span></a>
+            </div>
+            <p class="dl-hint">Mobilde tek sayfa, masaüstünde çok sayfa açılır — mobilde çok fazla sayfa geçmek karışıklık yapar.</p>
           </div>
         </article>
 
@@ -128,7 +148,7 @@
         <article class="edition">
           <div class="edition-media" data-num="03">
             <!-- REPLACE: demo ekran görüntüsü — assets/gateway/03-contemporary-trust.jpg -->
-            <img src="assets/gateway/03-contemporary-trust.jpg" alt="Çağdaş Güven edisyonu" loading="lazy" width="800" height="1000">
+            <img src="assets/gateway/03-contemporary-trust.png" alt="Çağdaş Güven tasarımı" loading="lazy" width="800" height="1000">
             <div class="edition-cue">
               <a href="03-contemporary-trust/index.html" class="cue-btn">MULTI PAGE</a>
               <a href="03-contemporary-trust/onepage.html" class="cue-btn cue-btn--alt">ONE PAGE</a>
@@ -142,6 +162,16 @@
           <div class="edition-actions">
             <a class="btn btn--solid" href="03-contemporary-trust/index.html">MULTI PAGE</a>
             <a class="btn btn--ghost" href="03-contemporary-trust/onepage.html">ONE PAGE</a>
+          </div>
+
+          <div class="edition-downloads">
+            <p class="dl-title">Paketi indir</p>
+            <div class="dl-row">
+              <a class="btn btn--ghost btn--dl" href="downloads/03-contemporary-trust-onepage.zip" download>ONE PAGE</a>
+              <a class="btn btn--ghost btn--dl" href="downloads/03-contemporary-trust-multipage.zip" download>MULTI PAGE</a>
+              <a class="btn btn--solid btn--dl" href="downloads/03-contemporary-trust-otomatik.zip" download>OTOMATİK <span class="badge-rec">ÖNERİLEN</span></a>
+            </div>
+            <p class="dl-hint">Mobilde tek sayfa, masaüstünde çok sayfa açılır — mobilde çok fazla sayfa geçmek karışıklık yapar.</p>
           </div>
         </article>
 
@@ -170,7 +200,7 @@
         <h3>İletişim</h3>
         <ul>
           <li><a href="mailto:unecticdes@gmail.com">unecticdes@gmail.com</a></li>
-          <li>3 bağımsız edisyon · HTML · CSS · vanilla JS</li>
+          <li>3 bağımsız tasarım · HTML · CSS · vanilla JS</li>
           <li>Sıfır build adımı · file:// uyumlu</li>
         </ul>
       </div>

@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İşyeri Sigortası | Çevlik Sigorta</title>
+<meta name="description" content="İşyeri Sigortası ile işyeri binanızı, muhteviyatınızı ve camlarınızı otomatik ve seçime bağlı teminatlar çerçevesinde güvence altına alın. Çevlik Sigorta.">
+<!-- Theme bootstrap: sets data-theme before first paint to avoid a flash of the wrong theme. -->
+<script>
+(function(){try{var t=localStorage.getItem('cs-theme');if(!t){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);document.documentElement.style.colorScheme=t;}catch(e){}document.documentElement.classList.add('js');})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="../assets/img/cevliklogo.svg">
+</head>
+<body>
+<a class="skip-link" href="#main">İçeriğe geç</a>
+
+<div class="page-transition" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="nav-shell">
+    <a class="brand" href="../index.html" aria-label="Çevlik Sigorta — Ana sayfa">
+      <span class="brand-logo"><img src="../assets/img/cevliklogo.svg" alt="Çevlik Sigorta" width="42" height="28" decoding="async"></span>
+      <span class="brand-word">Çevlik Sigorta</span>
+    </a>
+
+    <nav class="main-nav" aria-label="Ana menü">
+      <div class="nav-item"><a class="nav-link" href="../index.html">Ana Sayfa</a></div>
+      <div class="nav-item has-dropdown">
+        <button class="nav-link nav-trigger" type="button" aria-expanded="false" aria-haspopup="true">
+          Kurumsal
+          <svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <ul class="dropdown">
+          <li><a href="../about.html">Hakkımızda</a></li>
+          <li><a href="../references.html">Referanslarımız</a></li>
+        </ul>
+      </div>
+      <div class="nav-item has-dropdown has-mega">
+        <button class="nav-link nav-trigger" type="button" aria-expanded="false" aria-haspopup="true">
+          Sigortalar
+          <svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="dropdown mega">
+          <div class="mega-group">
+            <p class="mega-title">Eviniz İçin</p>
+            <ul>
+              <li><a href="../services/dask.html">Zorunlu Deprem Sigortası (DASK)</a></li>
+              <li><a href="../services/konut.html">Konut Sigortası</a></li>
+            </ul>
+          </div>
+          <div class="mega-group">
+            <p class="mega-title">Aracınız İçin</p>
+            <ul>
+              <li><a href="../services/kasko.html">Kasko</a></li>
+              <li><a href="../services/trafik.html">Zorunlu Trafik Sigortası</a></li>
+            </ul>
+          </div>
+          <div class="mega-group">
+            <p class="mega-title">İşyeriniz İçin</p>
+            <ul>
+              <li><a href="../services/isyeri.html" aria-current="page">İşyeri Sigortası</a></li>
+              <li><a href="../services/insaat.html">İnşaat Sigortası</a></li>
+              <li><a href="../services/nakliyat.html">Nakliyat Sigortası</a></li>
+            </ul>
+          </div>
+          <div class="mega-group">
+            <p class="mega-title">Bireysel Sigortalar</p>
+            <ul>
+              <li><a href="../services/saglik.html">Sağlık Sigortası</a></li>
+              <li><a href="../services/ferdi-kaza.html">Ferdi Kaza Sigortası</a></li>
+              <li><a href="../services/aile.html">Aile Boyu Güvence</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="nav-item has-dropdown">
+        <button class="nav-link nav-trigger" type="button" aria-expanded="false" aria-haspopup="true">
+          Bilgi
+          <svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <ul class="dropdown">
+          <li><a href="../info/gerekli-belgeler.html">Gerekli Belgeler</a></li>
+          <li><a href="../info/kaza-tutanagi.html">Kaza Tutanağı</a></li>
+          <li><a href="../info/yanlis-sigorta.html">Yanlış Sigorta Uygulamaları</a></li>
+          <li><a href="../info/neden-sigorta.html">Neden Sigorta?</a></li>
+        </ul>
+      </div>
+      <div class="nav-item"><a class="nav-link" href="../quote.html">Online Teklif</a></div>
+      <div class="nav-item"><a class="nav-link" href="../contact.html">İletişim</a></div>
+    </nav>
+
+    <div class="nav-actions">
+      <a class="nav-phone" href="tel:+902166221680">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+        <span>(0216) 622 16 80</span>
+      </a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Karanlık temaya geç" aria-pressed="false">
+        <span class="sun" aria-hidden="true">☀</span>
+        <span class="moon" aria-hidden="true">☾</span>
+      </button>
+      <a class="button button-accent button-small nav-cta" href="../quote.html">Teklif Al</a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Menüyü aç" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<nav class="mobile-menu" id="mobile-menu" aria-label="Mobil menü">
+  <div class="mobile-menu-inner">
+    <a class="m-link" href="../index.html">Ana Sayfa</a>
+    <p class="m-head">Kurumsal</p>
+    <a class="m-sub" href="../about.html">Hakkımızda</a>
+    <a class="m-sub" href="../references.html">Referanslarımız</a>
+    <p class="m-head">Sigortalar</p>
+    <a class="m-sub" href="../services/dask.html">Zorunlu Deprem Sigortası (DASK)</a>
+    <a class="m-sub" href="../services/konut.html">Konut Sigortası</a>
+    <a class="m-sub" href="../services/kasko.html">Kasko</a>
+    <a class="m-sub" href="../services/trafik.html">Zorunlu Trafik Sigortası</a>
+    <a class="m-sub" href="../services/isyeri.html">İşyeri Sigortası</a>
+    <a class="m-sub" href="../services/insaat.html">İnşaat Sigortası</a>
+    <a class="m-sub" href="../services/nakliyat.html">Nakliyat Sigortası</a>
+    <a class="m-sub" href="../services/saglik.html">Sağlık Sigortası</a>
+    <a class="m-sub" href="../services/ferdi-kaza.html">Ferdi Kaza Sigortası</a>
+    <a class="m-sub" href="../services/aile.html">Aile Boyu Güvence</a>
+    <p class="m-head">Bilgi</p>
+    <a class="m-sub" href="../info/gerekli-belgeler.html">Gerekli Belgeler</a>
+    <a class="m-sub" href="../info/kaza-tutanagi.html">Kaza Tutanağı</a>
+    <a class="m-sub" href="../info/yanlis-sigorta.html">Yanlış Sigorta Uygulamaları</a>
+    <a class="m-sub" href="../info/neden-sigorta.html">Neden Sigorta?</a>
+    <a class="m-link" href="../quote.html">Online Teklif</a>
+    <a class="m-link" href="../contact.html">İletişim</a>
+    <div class="mobile-menu-cta">
+      <a class="button button-outline button-block" href="tel:+902166221680">(0216) 622 16 80</a>
+      <a class="button button-accent button-block" href="../quote.html">Online Teklif Al</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="page-hero-media">
+      <img src="../assets/img/logistics.jpg" alt="Bir işyerinde depolama ve lojistik alanı" width="1600" height="900" decoding="async">
+    </div>
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Sayfa yolu">
+        <ol>
+          <li><a href="../index.html">Ana Sayfa</a></li>
+          <li><a href="../index.html#sigorta-cozumleri">Sigortalar</a></li>
+          <li><span aria-current="page">İşyeri Sigortası</span></li>
+        </ol>
+      </nav>
+      <h1>İşyeri Sigortası</h1>
+      <p class="lead">İşyeri Sigortası ile işyeri binanızı, muhteviyatınızı (demirbaş, makine-tesisat, emtia vb.) ve camlarınızı paket halinde bir araya getirilmiş otomatik teminatlar çerçevesinde güvence altına alabilirsiniz.</p>
+    </div>
+  </section>
+
+  <!-- GENEL BİLGİ -->
+  <section class="section">
+    <div class="container">
+      <div class="split">
+        <div class="split-body reveal">
+          <p class="eyebrow">01 // Genel Bilgi</p>
+          <h2>İşletmeniz için tek pakette güvence</h2>
+          <p>İşyeri Sigortası, binanızı, muhteviyatınızı ve camlarınızı otomatik olarak sunulan teminatların yanında, ihtiyacınıza göre seçime bağlı ek teminatlarla genişletebileceğiniz bir paket çözümdür.</p>
+          <p>Tek poliçe ile pek çok riskin bir arada güvence altına alınması, hem takibi kolaylaştırır hem de işletmenize uygun bir koruma sağlar.</p>
+        </div>
+        <div class="split-media reveal">
+          <div class="media-frame media-frame--wide">
+            <img src="../assets/img/logistics.jpg" alt="Bir işyerinde depolama ve lojistik alanı" width="1200" height="750" loading="lazy" decoding="async">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KAPSAM -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">02 // Kapsam</p>
+        <h2>Teminat altına alınabilecek işyerleri</h2>
+      </div>
+      <ul class="check-list check-list--cols" data-stagger>
+        <li>Satış yerleri</li>
+        <li>Atölyeler</li>
+        <li>Depolar</li>
+        <li>Fabrikalar</li>
+        <li>İmalathaneler</li>
+        <li>Ambar ve ardiyeler</li>
+        <li>Özellik arz eden yerler</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- OTOMATİK TEMİNATLAR -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">03 // Otomatik Teminatlar</p>
+        <h2>Paket içinde otomatik sunulan teminatlar</h2>
+      </div>
+      <ul class="check-list check-list--cols" data-stagger>
+        <li>Yangın, yıldırım, infilak</li>
+        <li>Dahili su</li>
+        <li>Fırtına</li>
+        <li>Kara taşıtları çarpması</li>
+        <li>Hava taşıtları çarpması</li>
+        <li>Yer kayması</li>
+        <li>Duman</li>
+        <li>Grev, lokavt, kargaşalık, halk hareketleri</li>
+        <li>Kötü niyetli hareketler, terör</li>
+        <li>Kira kaybı</li>
+        <li>Alternatif işyeri masrafları</li>
+        <li>İş durması</li>
+        <li>Geçici adres nakil</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SEÇİME BAĞLI EK TEMİNATLAR -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">04 // Seçime Bağlı Ek Teminatlar</p>
+        <h2>İhtiyacınıza göre ekleyebileceğiniz teminatlar</h2>
+      </div>
+      <ul class="check-list check-list--cols" data-stagger>
+        <li>Deprem</li>
+        <li>Sel veya su baskını</li>
+        <li>Deniz taşıtları çarpması</li>
+        <li>Kar ağırlığı</li>
+        <li>Kiracılık/malik mali sorumluluğu</li>
+        <li>Komşuluk mali sorumluluğu</li>
+        <li>Enkaz kaldırma masrafları</li>
+        <li>Hırsızlık (makine, tesisat, demirbaş ve emtia)</li>
+        <li>Nakit para ve kıymetli evrak hırsızlığı</li>
+        <li>Taşınan para</li>
+        <li>Emniyeti suistimal</li>
+        <li>Makine kırılması</li>
+        <li>Elektronik cihaz</li>
+        <li>Çalışanlara ait özel eşyalar</li>
+        <li>Cam kırılması (aynalar dahil)</li>
+        <li>Cam kırılması nedeniyle gıda maddelerinde meydana gelecek bozulma</li>
+      </ul>
+
+      <div class="callout mt-3 reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><line x1="12" y1="11" x2="12" y2="16"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+        <div>
+          <h3>Önemli Not</h3>
+          <p>Bazı teminatların özel şartları olabilir. Detaylar ve işyerinize en uygun paket için bize danışabilirsiniz.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DİĞER SİGORTALAR -->
+  <section class="section section-tight">
+    <div class="container">
+      <div class="section-head reveal"><p class="eyebrow">Diğer Sigortalar</p><h2>Diğer sigorta türleri</h2></div>
+      <div class="grid grid--4" data-stagger>
+        <div class="card"><h3>Eviniz İçin</h3><ul class="card-list"><li><a href="../services/dask.html">Zorunlu Deprem Sigortası (DASK)</a></li><li><a href="../services/konut.html">Konut Sigortası</a></li></ul></div>
+        <div class="card"><h3>Aracınız İçin</h3><ul class="card-list"><li><a href="../services/kasko.html">Kasko</a></li><li><a href="../services/trafik.html">Zorunlu Trafik Sigortası</a></li></ul></div>
+        <div class="card"><h3>İşyeriniz İçin</h3><ul class="card-list"><li><a href="../services/insaat.html">İnşaat Sigortası</a></li><li><a href="../services/nakliyat.html">Nakliyat Sigortası</a></li></ul></div>
+        <div class="card"><h3>Bireysel Sigortalar</h3><ul class="card-list"><li><a href="../services/saglik.html">Sağlık Sigortası</a></li><li><a href="../services/ferdi-kaza.html">Ferdi Kaza Sigortası</a></li><li><a href="../services/aile.html">Aile Boyu Güvence</a></li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <section class="cta-band">
+    <div class="container">
+      <div class="cta-shell reveal">
+        <h2>İşyeri Sigortası için teklif alın</h2>
+        <p>Formu doldurun ya da doğrudan telefonla ulaşın. İhtiyacınıza uygun poliçeyi birlikte planlayalım.</p>
+        <div class="button-row">
+          <a class="button" href="../quote.html">Online Teklif Al ↗</a>
+          <a class="button button-outline" href="../contact.html">Bize Ulaşın</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand-block">
+        <span class="footer-brand-logo"><img src="../assets/img/cevliklogo.svg" alt="Çevlik Sigorta" width="52" height="34" loading="lazy" decoding="async"></span>
+        <p class="footer-about">2002 yılından bu yana konut, araç, işyeri ve bireysel sigorta branşlarında müşterilerimize aracılık hizmeti sunuyoruz.</p>
+      </div>
+      <nav class="footer-col" aria-label="Sigortalar">
+        <h3 class="footer-title">Sigortalar</h3>
+        <ul>
+          <li><a href="../services/dask.html">Zorunlu Deprem Sigortası (DASK)</a></li>
+          <li><a href="../services/konut.html">Konut Sigortası</a></li>
+          <li><a href="../services/kasko.html">Kasko</a></li>
+          <li><a href="../services/trafik.html">Zorunlu Trafik Sigortası</a></li>
+          <li><a href="../services/isyeri.html">İşyeri Sigortası</a></li>
+          <li><a href="../services/insaat.html">İnşaat Sigortası</a></li>
+          <li><a href="../services/nakliyat.html">Nakliyat Sigortası</a></li>
+          <li><a href="../services/saglik.html">Sağlık Sigortası</a></li>
+          <li><a href="../services/ferdi-kaza.html">Ferdi Kaza Sigortası</a></li>
+          <li><a href="../services/aile.html">Aile Boyu Güvence</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-label="Kurumsal ve bilgi">
+        <h3 class="footer-title">Kurumsal &amp; Bilgi</h3>
+        <ul>
+          <li><a href="../about.html">Hakkımızda</a></li>
+          <li><a href="../references.html">Referanslarımız</a></li>
+          <li><a href="../info/gerekli-belgeler.html">Gerekli Belgeler</a></li>
+          <li><a href="../info/kaza-tutanagi.html">Kaza Tutanağı</a></li>
+          <li><a href="../info/yanlis-sigorta.html">Yanlış Sigorta Uygulamaları</a></li>
+          <li><a href="../info/neden-sigorta.html">Neden Sigorta?</a></li>
+          <li><a href="../quote.html">Online Teklif</a></li>
+          <li><a href="../contact.html">İletişim</a></li>
+        </ul>
+      </nav>
+      <div class="footer-col">
+        <h3 class="footer-title">İletişim</h3>
+        <ul class="footer-contact-list">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+            <span>Sarıgazi Mah. Atatürk Cad. No:94 Kat:2 D:4 Sancaktepe / İstanbul</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+            <a href="tel:+902166221680">(0216) 622 16 80</a>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+            <a href="tel:+905325979615">GSM: (0532) 597 96 15</a>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+            <a href="tel:+905072525250">GSM: (0507) 252 52 50</a>
+          </li>
+          <li><span>Faks: (0216) 622 18 03</span></li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>
+            <a href="mailto:info@cevliksigorta.com">info@cevliksigorta.com</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-partners">
+      <span class="footer-partners-label">Anlaşmalı Sigorta Şirketleri</span>
+      <span class="partner-word">RAY Sigorta</span>
+      <span class="partner-word">Liberty Mutual</span>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2002–2026 Çevlik Sigorta Aracılık Hizmetleri Ltd. Şti.</p>
+      <p>Sigorta aracılık hizmetleri · Sarıgazi, Sancaktepe / İstanbul</p>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" type="button" aria-label="Sayfa başına dön">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+</button>
+
+<script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js" defer></script>
+<script src="../js/main.js" defer></script>
+</body>
+</html>
