@@ -367,20 +367,18 @@
         }
         if (submitBtn) submitBtn.disabled = true;
 
-        // Web3Forms AJAX Submission
+        // Local PHP AJAX Submission
+        var endpoint = form.getAttribute("action");
         var formData = new FormData(form);
-        var object = Object.fromEntries(formData);
-        var json = JSON.stringify(object);
 
-        fetch("https://api.web3forms.com/submit", {
+        fetch(endpoint, {
           method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json",
-          },
-          body: json,
+          body: formData,
         })
-        .then(function(res) { return res.json(); })
+        .then(function(res) {
+          if (!res.ok) throw new Error("PHP not supported on this server");
+          return res.json();
+        })
         .then(function(data) {
           if (data.success) {
             if (status) {
@@ -401,7 +399,11 @@
           if (submitBtn) submitBtn.disabled = false;
           if (status) {
             status.dataset.state = "err";
-            status.textContent = "Mesaj gönderilemedi. Lütfen tekrar deneyin.";
+            if (error.message.indexOf("PHP") !== -1) {
+              status.textContent = "Hata: Bu sunucu PHP desteklemiyor. Formun çalışması için projeyi PHP destekli bir hostinge yüklemelisiniz.";
+            } else {
+              status.textContent = "Mesaj gönderilemedi. Lütfen tekrar deneyin.";
+            }
           }
         });
       });
