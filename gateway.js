@@ -1,80 +1,99 @@
-/* =========================================================================
-   ÇEVLİK SİGORTA — GATEWAY SCRIPT
-   Vanilla JS only. Works from file:// with no build step, no dependencies.
-   ========================================================================= */
+/**
+ * UNECTIC Gateway — Çevlik Sigorta design showcase.
+ * Vanilla JS only: no libraries, no build step, file:// friendly.
+ */
 (function () {
-  'use strict';
+  "use strict";
 
-  var root = document.documentElement;
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* -----------------------------------------------------------------------
-     Theme toggle — shares the project-wide `cs-theme` localStorage key with
-     the three concept sites. The initial value is applied by the inline
-     snippet in <head> (anti-FOUC); here we only handle user interaction.
-     ----------------------------------------------------------------------- */
-  function currentTheme() {
-    return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
-  }
+  document.addEventListener("DOMContentLoaded", function () {
+    var header = document.querySelector(".site-header");
+    var headerH = header ? header.offsetHeight : 84;
 
-  function persistTheme(theme) {
-    try { localStorage.setItem('cs-theme', theme); } catch (e) { /* storage blocked (e.g. file://) — ignore */ }
-  }
+    /* In-page anchors scroll with the fixed header offset */
+    document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+      var hash = link.getAttribute("href");
+      if (!hash || hash.length < 2) return;
 
-  function applyTheme(theme, persist) {
-    root.setAttribute('data-theme', theme);
-    if (persist) { persistTheme(theme); }
-    var toggle = document.getElementById('themeToggle');
-    if (toggle) {
-      toggle.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
-    }
-  }
+      var target = document.querySelector(hash);
+      if (!target) return;
 
-  var themeToggle = document.getElementById('themeToggle');
-  if (themeToggle) {
-    // Reflect the already-applied theme in the button state.
-    themeToggle.setAttribute('aria-pressed', currentTheme() === 'dark' ? 'true' : 'false');
-
-    themeToggle.addEventListener('click', function () {
-      applyTheme(currentTheme() === 'dark' ? 'light' : 'dark', true);
+      link.addEventListener("click", function (event) {
+        event.preventDefault();
+        var top = target.getBoundingClientRect().top + window.pageYOffset - headerH - 16;
+        window.scrollTo({ top: top, behavior: reduceMotion ? "auto" : "smooth" });
+        if (window.history.replaceState) window.history.replaceState(null, "", hash);
+      });
     });
-  }
 
-  // Follow the OS preference while the user has not made an explicit choice.
-  if (window.matchMedia) {
-    var media = window.matchMedia('(prefers-color-scheme: dark)');
-    var onSystemChange = function (event) {
-      var stored = null;
-      try { stored = localStorage.getItem('cs-theme'); } catch (e) { stored = null; }
-      if (!stored) { applyTheme(event.matches ? 'dark' : 'light', false); }
-    };
-    if (typeof media.addEventListener === 'function') {
-      media.addEventListener('change', onSystemChange);
-    } else if (typeof media.addListener === 'function') {
-      media.addListener(onSystemChange); // legacy Safari
-    }
-  }
+    /* Curtain transition when opening an edition */
+    var curtain = document.querySelector("[data-page-curtain]");
+    document.querySelectorAll("a[href]").forEach(function (link) {
+      link.addEventListener("click", function (event) {
+        if (event.defaultPrevented) return;
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        if (link.target === "_blank" || link.hasAttribute("download")) return;
+        if (!curtain || reduceMotion) return;
 
-  /* -----------------------------------------------------------------------
-     Scroll reveal — staggered, subtle, and disabled under reduced motion.
-     Content stays visible when JS is unavailable (see `.js-enabled` in CSS).
-     ----------------------------------------------------------------------- */
-  var revealItems = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
-  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var href = link.getAttribute("href");
+        if (!href || href.charAt(0) === "#") return;
+        if (/^(mailto:|tel:)/i.test(href)) return;
+        if (/^https?:\/\//i.test(href)) return;
 
-  if (revealItems.length) {
-    if (reduceMotion || !('IntersectionObserver' in window)) {
-      revealItems.forEach(function (el) { el.classList.add('is-visible'); });
+        var current = window.location.pathname.split("/").pop() || "index.html";
+        var next = href.split("#")[0];
+        if (!next || next === current) return;
+
+        event.preventDefault();
+        curtain.classList.add("is-leaving");
+        window.setTimeout(function () {
+          window.location.href = href;
+        }, 520);
+      });
+    });
+
+    /* Reveal on scroll (added here so no-JS users always see the content) */
+    var items = document.querySelectorAll(".section-bar, .edition");
+    items.forEach(function (el) {
+      el.classList.add("reveal");
+    });
+
+    if ("IntersectionObserver" in window && !reduceMotion) {
+      var observer = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: "0px 0px -8% 0px" }
+      );
+
+      items.forEach(function (el) {
+        observer.observe(el);
+      });
     } else {
-      var observer = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
-
-      revealItems.forEach(function (el) { observer.observe(el); });
+      items.forEach(function (el) {
+        el.classList.add("is-visible");
+      });
     }
-  }
+
+    /* Local time in Istanbul */
+    var timeEl = document.getElementById("gateway-time");
+    if (timeEl) {
+      var tick = function () {
+        timeEl.textContent = new Date().toLocaleTimeString("tr-TR", {
+          timeZone: "Europe/Istanbul",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false
+        });
+      };
+      tick();
+      window.setInterval(tick, 1000);
+    }
+  });
 })();
