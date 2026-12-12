@@ -54,12 +54,18 @@
       });
     });
 
-    /* Entrance animation */
-    window.addEventListener('load', function() {
-      if (curtain) {
-        window.setTimeout(function() {
-          curtain.classList.remove('is-entering');
-        }, 50);
+    /* Entrance animation + back/forward cache (bfcache) safety.
+       `pageshow` fires on a fresh load AND when the browser restores this page
+       from the bfcache (Back button). The curtain is left covering the screen
+       with `is-leaving` when navigating away, and `load` does not fire again on
+       restore — so it must be cleared here or the page looks blank. */
+    window.addEventListener('pageshow', function (event) {
+      if (!curtain) return;
+      curtain.classList.remove('is-leaving');
+      if (event.persisted) {
+        curtain.classList.remove('is-entering');
+      } else {
+        window.setTimeout(function () { curtain.classList.remove('is-entering'); }, 50);
       }
     });
 

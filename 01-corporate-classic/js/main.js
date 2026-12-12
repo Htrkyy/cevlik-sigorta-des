@@ -238,13 +238,22 @@
     });
   }
 
-  /* Entrance animation */
-  window.addEventListener('load', function() {
-    if (curtain) {
-      /* Small delay to ensure the page has started rendering before we lift the curtain */
-      window.setTimeout(function() {
-        curtain.classList.remove('is-entering');
-      }, 50);
+  /* Entrance animation + back/forward cache (bfcache) safety.
+     `pageshow` fires on a fresh load AND when the browser restores this page
+     from the bfcache (e.g. the user presses the browser Back button). We leave
+     the curtain covering the screen with `is-leaving` when navigating away, so
+     on a bfcache restore that class is still there and MUST be removed — the
+     `load` event does not fire again on restore, so without this the page looks
+     blank (only the curtain is visible). */
+  window.addEventListener('pageshow', function (event) {
+    if (!curtain) return;
+    curtain.classList.remove('is-leaving');
+    if (event.persisted) {
+      /* Restored from bfcache: uncover instantly, no entrance animation. */
+      curtain.classList.remove('is-entering');
+    } else {
+      /* Fresh load: play the slide-up reveal. */
+      window.setTimeout(function () { curtain.classList.remove('is-entering'); }, 50);
     }
   });
 
