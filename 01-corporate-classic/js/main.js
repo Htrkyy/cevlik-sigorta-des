@@ -341,10 +341,15 @@
       }
       if (submitBtn) submitBtn.disabled = true;
 
-      // EmailJS Sending
-      // Replace 'YOUR_SERVICE_ID' and 'YOUR_TEMPLATE_ID' with your actual IDs
-      emailjs.sendForm('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', form)
-        .then(function() {
+      // Formspree AJAX Submission
+      var endpoint = form.getAttribute('action');
+      fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: new FormData(form)
+      })
+      .then(function(res) {
+        if (res.ok) {
           if (status) {
             status.dataset.state = 'ok';
             status.textContent = '';
@@ -355,13 +360,17 @@
             successPanel.setAttribute('tabindex', '-1');
             successPanel.focus();
           }
-        }, function(error) {
-          if (submitBtn) submitBtn.disabled = false;
-          if (status) {
-            status.dataset.state = 'err';
-            status.textContent = 'Mesaj gönderilemedi: ' + (error.text || 'Lütfen tekrar deneyin.');
-          }
-        });
+        } else {
+          throw new Error('Server error');
+        }
+      })
+      .catch(function() {
+        if (submitBtn) submitBtn.disabled = false;
+        if (status) {
+          status.dataset.state = 'err';
+          status.textContent = 'Mesaj gönderilemedi. Lütfen tekrar deneyin.';
+        }
+      });
     });
   });
 })();
