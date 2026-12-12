@@ -19,17 +19,49 @@
   function applyTheme(theme) {
     var isDark = theme === 'dark';
     root.setAttribute('data-theme', theme);
+    root.style.colorScheme = theme;
     themeToggles.forEach(function (btn) {
       btn.setAttribute('aria-pressed', String(isDark));
       btn.setAttribute('aria-label', isDark ? 'Açık temaya geç' : 'Karanlık temaya geç');
     });
   }
 
+  /* Swap themes behind a circular reveal that grows from the toggle button.
+     Uses the View Transitions API when available; falls back to an instant
+     switch so older browsers still get a working toggle. */
+  function switchTheme(next, btn) {
+    try { localStorage.setItem('cs-theme', next); } catch (e) { /* storage blocked */ }
+
+    /* Mute per-element colour transitions for the duration so the palette snap
+       lands as one piece instead of cross-fading behind the reveal. */
+    root.classList.add('theme-swapping');
+    function release() { root.classList.remove('theme-swapping'); }
+
+    if (!document.startViewTransition || reduceMotion) {
+      applyTheme(next);
+      window.requestAnimationFrame(release);
+      return;
+    }
+
+    var rect = btn.getBoundingClientRect();
+    var x = rect.left + rect.width / 2;
+    var y = rect.top + rect.height / 2;
+    var radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+
+    var transition = document.startViewTransition(function () { applyTheme(next); });
+    transition.ready.then(function () {
+      document.documentElement.animate(
+        { clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + radius + 'px at ' + x + 'px ' + y + 'px)'] },
+        { duration: 620, easing: 'cubic-bezier(0.22, 0.61, 0.36, 1)', pseudoElement: '::view-transition-new(root)' }
+      );
+    });
+    transition.finished.then(release, release);
+  }
+
   themeToggles.forEach(function (btn) {
     btn.addEventListener('click', function () {
       var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      try { localStorage.setItem('cs-theme', next); } catch (e) { /* storage blocked */ }
-      applyTheme(next);
+      switchTheme(next, btn);
     });
   });
 
@@ -42,19 +74,77 @@
   var toTop = document.querySelector('.to-top');
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  function onScroll() {
-    var y = window.scrollY || window.pageYOffset || 0;
+  /* ----------------------------------------------------------------------
+     SMOOTH SCROLL ENGINE (Lenis)
+     ---------------------------------------------------------------------- */
+  var lenis = null;
+  var coarse = window.matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
+
+  if (typeof Lenis !== 'undefined' && !reduceMotion && !coarse) {
+    lenis = new Lenis({
+      duration: 1.8,
+      easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); },
+      smoothWheel: true,
+      orientation: 'vertical',
+      gestureOrientation: 'vertical',
+      smoothTouch: false,
+      touchMultiplier: 2
+    });
+
+    function raf(time) {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    }
+    requestAnimationFrame(raf);
+
+    /* Sync UI with Lenis scroll */
+    lenis.on('scroll', function() {
+      paintScrollState();
+    });
+  }
+
+  function paintScrollState() {
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
     if (header) header.classList.toggle('is-scrolled', y > 24);
     if (toTop) toTop.classList.toggle('is-visible', y > 620);
   }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
 
-  if (toTop) {
-    toTop.addEventListener('click', function () {
-      window.scrollTo({ top: 0, left: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
-    });
+  /* Only use native scroll listener as a fallback or for initial state */
+  if (!lenis) {
+    window.addEventListener('scroll', paintScrollState, { passive: true });
   }
+  paintScrollState();
+
+  /* Shared scroll helper so callers do not care whether the engine is on. */
+  function scrollToY(target, offset) {
+    if (lenis) {
+      lenis.scrollTo(target, { offset: -(offset || 0) });
+    } else {
+      var y = 0;
+      if (typeof target === 'number') {
+        y = target;
+      } else if (target && target.getBoundingClientRect) {
+        y = target.getBoundingClientRect().top + window.pageYOffset;
+      }
+      window.scrollTo({ top: Math.max(0, y - (offset || 0)), left: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    }
+  }
+
+  /* ----------------------------------------------------------------------
+     ANHORS & BUTTONS: In-page scroll handling
+     ---------------------------------------------------------------------- */
+  document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+    var hash = link.getAttribute("href");
+    if (!hash || hash.length < 2) return;
+    var target = document.querySelector(hash);
+    if (!target) return;
+
+    link.addEventListener("click", function (event) {
+      event.preventDefault();
+      scrollToY(target, header ? header.offsetHeight + 16 : 90);
+      if (window.history.replaceState) window.history.replaceState(null, "", hash);
+    });
+  });
 
   /* ----------------------------------------------------------------------
      MOBILE NAVIGATION DRAWER
@@ -73,6 +163,7 @@
     menuToggle.setAttribute('aria-expanded', String(open));
     menuToggle.setAttribute('aria-label', open ? 'Menüyü kapat' : 'Menüyü aç');
     document.body.classList.toggle('is-locked', open);
+    if (lenis) { if (open) lenis.stop(); else lenis.start(); }
   }
 
   if (menuToggle) {
@@ -131,6 +222,22 @@
   }
 
   /* ----------------------------------------------------------------------
+     PAGE CURTAIN: Smooth exit transitions
+     ---------------------------------------------------------------------- */
+  document.querySelectorAll('a').forEach(function (link) {
+    if (link.hostname !== window.location.hostname || link.hash || link.target === '_blank' || link.protocol === 'mailto:' || link.protocol === 'tel:') return;
+
+    link.addEventListener('click', function (e) {
+      e.preventDefault();
+      var href = this.href;
+      document.body.classList.add('is-leaving');
+      setTimeout(function () {
+        window.location.href = href;
+      }, 520);
+    });
+  });
+
+  /* ----------------------------------------------------------------------
      SCROLL REVEALS — progressive enhancement, staggered per group.
      Content is visible when JS is disabled (the `.js` class gates hiding).
      ---------------------------------------------------------------------- */
@@ -153,7 +260,7 @@
           io.unobserve(entry.target);
         }
       });
-    }, { root: null, rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    }, { root: null, rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
     revealEls.forEach(function (el) { io.observe(el); });
   }
 

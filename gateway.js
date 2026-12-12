@@ -11,6 +11,28 @@
     var header = document.querySelector(".site-header");
     var headerH = header ? header.offsetHeight : 84;
 
+    /* Smooth scroll engine (Lenis) */
+    var lenis = null;
+    var coarse = window.matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
+
+    if (typeof Lenis !== 'undefined' && !reduceMotion && !coarse) {
+      lenis = new Lenis({
+        duration: 1.8,
+        easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); },
+        smoothWheel: true,
+        orientation: 'vertical',
+        gestureOrientation: 'vertical',
+        smoothTouch: false,
+        touchMultiplier: 2
+      });
+
+      function raf(time) {
+        lenis.raf(time);
+        requestAnimationFrame(raf);
+      }
+      requestAnimationFrame(raf);
+    }
+
     /* In-page anchors scroll with the fixed header offset */
     document.querySelectorAll('a[href^="#"]').forEach(function (link) {
       var hash = link.getAttribute("href");
@@ -21,8 +43,12 @@
 
       link.addEventListener("click", function (event) {
         event.preventDefault();
-        var top = target.getBoundingClientRect().top + window.pageYOffset - headerH - 16;
-        window.scrollTo({ top: top, behavior: reduceMotion ? "auto" : "smooth" });
+        if (lenis) {
+          lenis.scrollTo(target, { offset: -(headerH + 16) });
+        } else {
+          var top = target.getBoundingClientRect().top + window.pageYOffset - headerH - 16;
+          window.scrollTo({ top: top, behavior: reduceMotion ? "auto" : "smooth" });
+        }
         if (window.history.replaceState) window.history.replaceState(null, "", hash);
       });
     });

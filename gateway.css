@@ -10,12 +10,13 @@
    REPLACE: Gateway palette
    ------------------------------------------------------------------------- */
 :root {
-  --bg:      #0a0a0a;
-  --ink:     #f4f1ec;
-  --muted:   #8a857c;
-  --line:    #1c1c1c;
-  --surface: #111111;
-  --accent:  #c8f542;
+  --bg:        #0C0F0D;
+  --ink:       #F5F5F0;
+  --muted:     #8A8D84;
+  --line:      #1E2320;
+  --surface:   #121614;
+  --accent:    #E2C799;
+  --accent-alt: #D4C5A9;
 
   /* REPLACE: Gateway fonts (Space Grotesk + Instrument Serif) */
   --font-body: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
@@ -93,7 +94,7 @@ a { color: inherit; }
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background: #050505;
+  background: #070907;
   transform: translateY(-101%);
   pointer-events: none;
 }
@@ -128,7 +129,7 @@ a { color: inherit; }
 .kinetic-row {
   display: flex;
   white-space: nowrap;
-  color: #171717;
+  color: #151A16;
   font-size: clamp(5rem, 14vw, 16rem);
   font-weight: 700;
   line-height: 0.92;
@@ -137,7 +138,7 @@ a { color: inherit; }
   will-change: transform;
 }
 .kinetic-row.is-reverse {
-  color: rgba(200, 245, 66, 0.30);
+  color: rgba(212, 197, 169, 0.32);
   animation-duration: 58s;
   animation-direction: reverse;
 }
@@ -157,7 +158,7 @@ a { color: inherit; }
   z-index: 100;
   height: var(--header-h);
   border-bottom: 1px solid var(--line);
-  background: rgba(10, 10, 10, 0.88);
+  background: rgba(12, 15, 13, 0.88);
   backdrop-filter: blur(16px);
 }
 @media (max-width: 640px) {
@@ -329,7 +330,7 @@ a { color: inherit; }
   aspect-ratio: 4 / 5;
   overflow: hidden;
   margin-bottom: 1.6rem;
-  background: #080808;
+  background: #080A09;
   border: 1px solid var(--line);
   text-decoration: none;
 }
@@ -342,7 +343,7 @@ a { color: inherit; }
   font-size: clamp(3rem, 6vw, 5rem);
   font-weight: 700;
   letter-spacing: -0.04em;
-  color: #1d1d1d;
+  color: #1D231F;
 }
 .edition-media img {
   position: relative;
@@ -363,18 +364,49 @@ a { color: inherit; }
   position: absolute;
   inset: 0;
   z-index: 2;
-  display: grid;
-  place-items: center;
-  background: rgba(0, 0, 0, 0.55);
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  background: rgba(0, 0, 0, 0.65);
+  padding: 1.5rem;
   opacity: 0;
   transition: opacity 0.35s var(--ease);
 }
 .edition:hover .edition-cue,
-.edition-media:focus-visible .edition-cue { opacity: 1; }
+.edition-media:focus-within .edition-cue { opacity: 1; }
+
+.cue-btn {
+  width: 100%;
+  max-width: 180px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ink);
+  color: var(--bg);
+  text-decoration: none;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  border-radius: 4px;
+  transition: transform 0.24s var(--ease), background-color 0.24s ease;
+}
+.cue-btn:hover {
+  transform: translateY(-2px);
+  background: var(--accent);
+}
+.cue-btn--alt {
+  background: transparent;
+  border: 1px solid rgba(245, 245, 240, 0.4);
+  color: var(--ink);
+}
+.cue-btn--alt:hover {
+  background: rgba(245, 245, 240, 0.1);
+  border-color: var(--ink);
+}
 
 .edition-badge {
   position: absolute;
@@ -390,7 +422,7 @@ a { color: inherit; }
 }
 
 .edition.is-soon .edition-media img { filter: grayscale(1) brightness(0.5); }
-.edition.is-soon .edition-tag { color: #5c5c5c; }
+.edition.is-soon .edition-tag { color: #5A5F58; }
 
 .edition-meta {
   display: grid;
@@ -482,7 +514,7 @@ a { color: inherit; }
   position: relative;
   z-index: 2;
   border-top: 1px solid var(--line);
-  background: #070707;
+  background: #080A09;
   padding: 80px 0 40px;
 }
 
@@ -513,6 +545,13 @@ a { color: inherit; }
 }
 .footer-facts ul { list-style: none; display: grid; gap: 0.6rem; }
 .footer-facts li { font-size: 0.95rem; line-height: 1.55; }
+.footer-facts a {
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+.footer-facts a:hover,
+.footer-facts a:focus-visible { color: var(--accent); border-bottom-color: var(--accent); }
 
 .footer-bottom,
 .footer-meta {

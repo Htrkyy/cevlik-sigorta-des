@@ -9,27 +9,27 @@
    1. DESIGN TOKENS
    -------------------------------------------------------------------------- */
 :root {
-  /* Brand (pulled from cevliklogo.svg: navy #0C5873, slate #648295, teal #319BAA) */
-  --navy:          #0B2436;
-  --navy-deep:     #081B29;
-  --panel-dark:    #123049;
-  --accent:        #2FA3B4;
-  --accent-hover:  #27899A;
-  --accent-soft:   rgba(47, 163, 180, 0.10);
-  --accent-ring:   rgba(47, 163, 180, 0.34);
+  /* Brand (Modern Insurance Blue Palette) */
+  --navy:          #0C2D48; /* Deep Trusted Blue */
+  --navy-deep:     #051926; /* Darker Slate */
+  --panel-dark:    #143D59; /* Corporate Blue */
+  --accent:        #1A73E8; /* Modern Professional Blue */
+  --accent-hover:  #1557B0;
+  --accent-soft:   rgba(26, 115, 232, 0.10);
+  --accent-ring:   rgba(26, 115, 232, 0.34);
 
-  /* Light surfaces */
-  --bg-page:       #F7F9FA;
-  --bg-alt:        #EEF3F5;
+  /* Light surfaces (Warm Paper / Professional Gray) */
+  --bg-page:       #F8FAFC;
+  --bg-alt:        #F1F5F9;
   --bg-elev:       #FFFFFF;
-  --bg-inset:      #E6EDF0;
-  --border:        #DCE5E9;
-  --border-strong: #C4D2D9;
+  --bg-inset:      #E2E8F0;
+  --border:        #CBD5E1;
+  --border-strong: #94A3B8;
 
   /* Light text */
-  --ink:           #0C1F2C;
-  --body:          #4B6070;
-  --muted:         #6E8494;
+  --ink:           #0F172A;
+  --body:          #334155;
+  --muted:         #64748B;
 
   /* Dark-section tokens (used in both themes for the dark bands) */
   --band-bg:       var(--navy);
@@ -74,25 +74,25 @@
 
 /* Dark theme — a genuine designed palette, not an inversion */
 [data-theme="dark"] {
-  --bg-page:       #0A1822;
-  --bg-alt:        #0E1E29;
-  --bg-elev:       #10222F;
-  --bg-inset:      #162C3A;
-  --border:        #1E3646;
-  --border-strong: #2C4859;
+  --bg-page:       #020617; /* Slate 950 */
+  --bg-alt:        #0F172A; /* Slate 900 */
+  --bg-elev:       #1E293B; /* Slate 800 */
+  --bg-inset:      #0F172A;
+  --border:        #334155;
+  --border-strong: #475569;
 
-  --ink:           #E8F0F4;
-  --body:          #9FB3BF;
-  --muted:         #8199A6;
+  --ink:           #F8FAFC;
+  --body:          #94A3B8;
+  --muted:         #64748B;
 
-  --accent:        #43B7C7;
-  --accent-hover:  #2FA3B4;
-  --accent-soft:   rgba(67, 183, 199, 0.14);
-  --accent-ring:   rgba(67, 183, 199, 0.42);
+  --accent:        #3B82F6;
+  --accent-hover:  #60A5FA;
+  --accent-soft:   rgba(59, 130, 246, 0.14);
+  --accent-ring:   rgba(59, 130, 246, 0.42);
 
-  --band-bg:       #0E2130;
-  --band-bg-deep:  #081620;
-  --band-border:   rgba(232, 240, 244, 0.10);
+  --band-bg:       #0F172A;
+  --band-bg-deep:  #020617;
+  --band-border:   rgba(148, 163, 184, 0.10);
 
   --footer-bg:     #07131C;
   --footer-border: rgba(232, 240, 244, 0.10);
@@ -108,6 +108,40 @@
   --shadow-lg: 0 14px 30px rgba(0, 0, 0, 0.40), 0 34px 64px rgba(0, 0, 0, 0.44);
 }
 
+/* Page Curtain for smooth transitions */
+.page-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: var(--navy);
+  transform: translateY(-101%);
+  pointer-events: none;
+}
+.is-leaving .page-curtain {
+  transform: translateY(0);
+  pointer-events: auto;
+  transition: transform 0.5s var(--ease);
+}
+
+/* Theme switch: the circular reveal (a wave growing out of the toggle button)
+   is driven from main.js. Disable the default cross-fade so it does not fight
+   the clip-path animation the script applies to the incoming snapshot. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 2; }
+
+/* While the theme is swapping, per-element colour transitions are muted so the
+   snapshot captured for the reveal already shows the final palette. */
+.theme-swapping *,
+.theme-swapping *::before,
+.theme-swapping *::after {
+  transition: none !important;
+}
+
 /* --------------------------------------------------------------------------
    2. RESET & BASE
    -------------------------------------------------------------------------- */
@@ -116,9 +150,8 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-padding-top: calc(var(--header-h) + 16px);
-}
-@media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
+  /* handled by the Lenis smooth-scroll engine in main.js */
+  scroll-behavior: auto;
 }
 
 body {
@@ -357,12 +390,14 @@ hr {
 }
 .site-header.is-scrolled { box-shadow: var(--shadow-sm); }
 
-/* Transparent header that sits over the home hero */
+/* Transparent header that sits over the home hero. The hero is only dark in
+   the dark theme, so the white nav treatment is scoped there too — on light the
+   header keeps its default dark ink. */
 .site-header--transparent {
   background: transparent;
   border-bottom-color: transparent;
 }
-.site-header--transparent:not(.is-scrolled) {
+[data-theme="dark"] .site-header--transparent:not(.is-scrolled) {
   --nav-fg: #ffffff;
   --nav-fg-soft: rgba(232, 240, 244, 0.82);
   --nav-accent: #ffffff;
@@ -435,7 +470,7 @@ hr {
   transition: color 0.18s var(--ease), background-color 0.18s var(--ease);
 }
 .nav-link:hover { color: var(--nav-accent); background: var(--accent-soft); }
-.site-header--transparent:not(.is-scrolled) .nav-link:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+[data-theme="dark"] .site-header--transparent:not(.is-scrolled) .nav-link:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
 .nav-link[aria-current="page"] { color: var(--nav-accent); }
 .nav-link[aria-current="page"]::after {
   content: "";
@@ -564,12 +599,12 @@ hr {
 }
 .icon-btn:hover { border-color: var(--accent); color: var(--accent); }
 .icon-btn svg { width: 19px; height: 19px; }
-.site-header--transparent:not(.is-scrolled) .icon-btn {
+[data-theme="dark"] .site-header--transparent:not(.is-scrolled) .icon-btn {
   background: rgba(255, 255, 255, 0.10);
   border-color: rgba(255, 255, 255, 0.28);
   color: #fff;
 }
-.site-header--transparent:not(.is-scrolled) .icon-btn:hover { background: rgba(255, 255, 255, 0.2); }
+[data-theme="dark"] .site-header--transparent:not(.is-scrolled) .icon-btn:hover { background: rgba(255, 255, 255, 0.2); }
 
 /* Theme toggle icon swap */
 .theme-toggle .icon-moon { display: none; }
@@ -612,15 +647,35 @@ hr {
 /* --------------------------------------------------------------------------
    6. HERO (home)
    -------------------------------------------------------------------------- */
+/* The photo treatment follows the active theme. On light the image is washed
+   toward the page background and the copy turns dark ink; on dark it keeps the
+   deep navy scrim and white copy it was designed around. */
 .hero {
+  --hero-fg: var(--ink);
+  --hero-fg-soft: var(--body);
+  --hero-rule: var(--border);
+  --hero-scrim:
+    linear-gradient(96deg, rgba(238, 243, 245, 0.98) 0%, rgba(238, 243, 245, 0.95) 32%,
+      rgba(238, 243, 245, 0.62) 56%, rgba(238, 243, 245, 0.22) 80%, rgba(238, 243, 245, 0.10) 100%),
+    linear-gradient(180deg, rgba(238, 243, 245, 0.88) 0%, rgba(238, 243, 245, 0.30) 46%,
+      rgba(238, 243, 245, 0.70) 100%);
   position: relative;
   isolation: isolate;
   margin-top: calc(-1 * var(--header-h));
   padding-top: calc(var(--header-h) + clamp(52px, 9vw, 110px));
   padding-bottom: clamp(56px, 8vw, 118px);
-  background: var(--band-bg-deep);
-  color: var(--band-text);
+  background: var(--bg-alt);
+  color: var(--hero-fg);
   overflow: hidden;
+}
+[data-theme="dark"] .hero {
+  --hero-fg: #fff;
+  --hero-fg-soft: rgba(232, 240, 244, 0.9);
+  --hero-rule: rgba(232, 240, 244, 0.2);
+  --hero-scrim:
+    linear-gradient(180deg, rgba(8, 27, 41, 0.90) 0%, rgba(8, 27, 41, 0.72) 42%, rgba(8, 27, 41, 0.94) 100%),
+    linear-gradient(100deg, rgba(8, 27, 41, 0.85) 0%, rgba(11, 36, 54, 0.35) 60%);
+  background: var(--band-bg-deep);
 }
 .hero__media {
   position: absolute;
@@ -637,20 +692,51 @@ hr {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background:
-    linear-gradient(180deg, rgba(8, 27, 41, 0.90) 0%, rgba(8, 27, 41, 0.72) 42%, rgba(8, 27, 41, 0.94) 100%),
-    linear-gradient(100deg, rgba(8, 27, 41, 0.85) 0%, rgba(11, 36, 54, 0.35) 60%);
+  background: var(--hero-scrim);
+  transition: background 0.4s ease;
+}
+/* Ensure the image blends correctly in both themes */
+.hero__media {
+  filter: grayscale(20%) contrast(105%);
+  transition: filter 0.4s ease;
+}
+[data-theme="dark"] .hero__media {
+  filter: grayscale(40%) contrast(90%) brightness(0.8);
+}
+/* Below the split layout the copy spans the full width, so the wash stays */
+@media (max-width: 900px) {
+  .hero {
+    --hero-scrim:
+      linear-gradient(180deg, rgba(238, 243, 245, 0.98) 0%, rgba(238, 243, 245, 0.93) 55%,
+        rgba(238, 243, 245, 0.82) 100%);
+  }
 }
 .hero__inner { max-width: 780px; }
-.hero h1 { color: #fff; margin-bottom: 0.5em; }
+.hero h1 { color: var(--hero-fg); margin-bottom: 0.5em; }
 .hero .lead {
-  color: rgba(232, 240, 244, 0.9);
+  color: var(--hero-fg-soft);
   font-size: clamp(1.05rem, 0.98rem + 0.5vw, 1.3rem);
   max-width: 58ch;
 }
-.hero .eyebrow { color: #fff; }
+.hero .eyebrow { color: var(--hero-fg); }
 .hero .eyebrow::before { background: var(--accent); }
 .hero__actions { margin-top: 32px; }
+/* Ghost button is white-on-dark by default; on the light hero it inverts */
+.hero .btn-ghost-light {
+  --btn-bg: rgba(12, 31, 44, 0.04);
+  --btn-fg: var(--hero-fg);
+  --btn-bd: var(--border-strong);
+}
+.hero .btn-ghost-light:hover { --btn-bg: rgba(12, 31, 44, 0.08); --btn-bd: var(--accent); }
+[data-theme="dark"] .hero .btn-ghost-light {
+  --btn-bg: rgba(255, 255, 255, 0.06);
+  --btn-fg: var(--band-text);
+  --btn-bd: rgba(232, 240, 244, 0.34);
+}
+[data-theme="dark"] .hero .btn-ghost-light:hover {
+  --btn-bg: rgba(255, 255, 255, 0.14);
+  --btn-bd: rgba(232, 240, 244, 0.7);
+}
 
 .hero-facts {
   display: flex;
@@ -658,14 +744,14 @@ hr {
   gap: 14px 34px;
   margin-top: clamp(38px, 5vw, 58px);
   padding-top: 26px;
-  border-top: 1px solid rgba(232, 240, 244, 0.2);
+  border-top: 1px solid var(--hero-rule);
 }
 .hero-fact {
   display: flex;
   align-items: center;
   gap: 10px;
   font-size: 0.92rem;
-  color: rgba(232, 240, 244, 0.9);
+  color: var(--hero-fg-soft);
 }
 .hero-fact svg { width: 18px; height: 18px; color: var(--accent); flex: none; }
 
@@ -990,6 +1076,9 @@ hr {
   border-color: var(--accent);
   color: var(--accent);
 }
+[data-theme="dark"] .ref-card:hover {
+  background: var(--bg-alt);
+}
 
 .partner-row {
   display: flex;
@@ -1277,7 +1366,6 @@ hr {
   transform: translateY(16px);
   transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
   transition-delay: var(--reveal-delay, 0ms);
-  will-change: opacity, transform;
 }
 .js .reveal.is-visible { opacity: 1; transform: none; }
 
