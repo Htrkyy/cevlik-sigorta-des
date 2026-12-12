@@ -10,6 +10,7 @@
   document.addEventListener("DOMContentLoaded", function () {
     var header = document.querySelector(".site-header");
     var headerH = header ? header.offsetHeight : 84;
+    var curtain = document.querySelector("[data-page-curtain]");
 
     /* Smooth scroll engine (Lenis) */
     var lenis = null;
@@ -53,8 +54,16 @@
       });
     });
 
+    /* Entrance animation */
+    window.addEventListener('load', function() {
+      if (curtain) {
+        window.setTimeout(function() {
+          curtain.classList.remove('is-entering');
+        }, 50);
+      }
+    });
+
     /* Curtain transition when opening an edition */
-    var curtain = document.querySelector("[data-page-curtain]");
     document.querySelectorAll("a[href]").forEach(function (link) {
       link.addEventListener("click", function (event) {
         if (event.defaultPrevented) return;

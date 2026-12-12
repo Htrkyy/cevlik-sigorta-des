@@ -115,23 +115,26 @@
 * { margin: 0; padding: 0; }
 
 html {
+  font-size: 16px;
   -webkit-text-size-adjust: 100%;
-  scroll-behavior: auto; /* handled by the smooth-scroll engine in main.js */
+  scroll-behavior: auto; /* Handled by Lenis */
   scroll-padding-top: calc(var(--header-h) + 16px);
+  overflow-x: hidden;
+  position: relative;
 }
 
 body {
   background: var(--bg);
   color: var(--body);
   font-family: var(--font-body);
-  font-size: 1.02rem;
-  line-height: 1.65;
+  font-size: 1rem;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   min-height: 100vh;
   position: relative;
-  /* Keep horizontal overflow containment on <body> only — on <html> it would
-     turn the body into a scroll container and break position:sticky. */
-  overflow-x: clip;
+  overflow-x: hidden;
+  width: 100%;
 }
 
 body.is-locked { overflow: hidden; }
@@ -246,11 +249,15 @@ html.is-theme-animating * {
   background: var(--deep-bg);
   transform: translateY(-101%);
   pointer-events: none;
+  transition: transform 0.55s var(--ease);
 }
-.page-curtain.is-leaving {
+.page-curtain.is-leaving,
+.page-curtain.is-entering {
   transform: translateY(0);
   pointer-events: auto;
-  transition: transform 0.55s var(--ease);
+}
+.page-curtain.is-entering {
+  pointer-events: auto;
 }
 
 /* --------------------------------------------------------------------------
@@ -409,6 +416,8 @@ html.is-theme-animating * {
   align-items: center;
   justify-content: space-between;
   gap: clamp(0.5rem, 2vw, 1rem);
+  width: 100%;
+  position: relative;
 }
 
 .brand {
@@ -419,6 +428,7 @@ html.is-theme-animating * {
   color: var(--ink);
   flex-shrink: 0;
   min-width: 0;
+  z-index: 10;
 }
 .brand-logo { display: inline-flex; color: var(--logo-ink); flex-shrink: 0; }
 .brand-logo svg {
@@ -452,12 +462,18 @@ html.is-theme-animating * {
   text-overflow: ellipsis;
 }
 
-.primary-nav { margin-inline: auto; flex-shrink: 1; min-width: 0; overflow: hidden; }
+.primary-nav { 
+  flex: 1 1 auto;
+  display: flex;
+  justify-content: center;
+  min-width: 0; 
+}
 .nav-list {
   display: flex;
   align-items: center;
   gap: 0.15rem;
   list-style: none;
+  justify-content: center;
 }
 .nav-item { position: relative; }
 .nav-link {
@@ -498,6 +514,7 @@ html.is-theme-animating * {
   visibility: hidden;
   transform: translateY(-8px);
   transition: opacity 0.24s ease, transform 0.24s var(--ease-soft), visibility 0.24s;
+  z-index: 200;
 }
 .nav-item:last-child .dropdown { left: auto; right: -20px; }
 .nav-item.is-open > .dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
@@ -535,7 +552,7 @@ html.is-theme-animating * {
 }
 .mega-group ul { list-style: none; }
 
-.header-actions { display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0; margin-left: auto; }
+.header-actions { display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0; }
 .header-phone {
   display: inline-flex;
   align-items: center;
@@ -1365,22 +1382,42 @@ html.is-theme-animating * {
 @media (max-width: 980px) {
   :root { --header-h: 74px; }
 
-  .header-inner { gap: 0.75rem; }
-  .menu-toggle { display: inline-grid; }
+  .header-inner { 
+    gap: 0.75rem; 
+    justify-content: space-between;
+  }
+  
+  .menu-toggle { display: inline-grid; order: 3; }
+  
+  .header-actions { 
+    order: 2;
+    margin-left: auto;
+    gap: 0.35rem;
+  }
+  
+  .brand { order: 1; }
+  
   .header-cta { display: none; }
 
   .primary-nav {
     position: fixed;
-    inset: var(--header-h) 0 0;
+    top: var(--header-h);
+    left: 0;
+    right: 0;
+    bottom: 0;
     z-index: 190;
     margin: 0;
     padding: 1rem clamp(1.15rem, 4vw, 2rem) 3rem;
     background: var(--bg);
     border-top: 1px solid var(--line);
     overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
     transform: translateX(100%);
     visibility: hidden;
     transition: transform 0.45s var(--ease), visibility 0.45s;
+    height: calc(100vh - var(--header-h));
+    flex: none;
+    width: 100%;
   }
   .primary-nav.is-open { transform: translateX(0); visibility: visible; }
   
@@ -1399,17 +1436,32 @@ html.is-theme-animating * {
     text-decoration: none;
   }
 
-  .nav-list { display: grid; gap: 0; }
-  .nav-item { border-bottom: 1px solid var(--line); }
+  .nav-list { 
+    display: flex; 
+    flex-direction: column;
+    gap: 0; 
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .nav-item { 
+    display: block;
+    width: 100%;
+    border-bottom: 1px solid var(--line); 
+    height: auto;
+  }
   .nav-link {
     width: 100%;
+    display: flex;
+    align-items: center;
     justify-content: space-between;
-    padding: 0.95rem 0;
+    padding: 1.1rem 0;
     border-radius: 0;
     font-family: var(--font-display);
-    font-size: 1.28rem;
+    font-size: 1.25rem;
     font-weight: 500;
     color: var(--ink);
+    min-height: 54px;
   }
   .nav-link:hover { background: transparent; }
   .nav-item.is-open > .nav-trigger { background: transparent; color: var(--accent); }
@@ -1497,11 +1549,12 @@ html.is-theme-animating * {
     scroll-snap-type: x mandatory;
     gap: 1rem;
     padding-bottom: 1.25rem;
-    margin-inline: -1.15rem; /* fallback for container padding */
     margin-inline: calc(clamp(1.15rem, 4vw, 2rem) * -1);
     padding-inline: clamp(1.15rem, 4vw, 2rem);
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
+    max-width: 100vw;
+    width: auto;
   }
   .grid--refs::-webkit-scrollbar { display: none; }
   .grid--refs > * {

@@ -140,7 +140,7 @@
     if (!target) return;
 
     link.addEventListener("click", function (event) {
-      // event.preventDefault(); (Native POST mode)
+      event.preventDefault();
       scrollToY(target, header ? header.offsetHeight + 16 : 90);
       if (window.history.replaceState) window.history.replaceState(null, "", hash);
     });
@@ -235,6 +235,18 @@
         window.location.href = href;
       }, 520);
     });
+  });
+
+  /* Entrance animation logic */
+  window.addEventListener('load', function() {
+    var curtain = document.querySelector('.page-curtain');
+    if (curtain) {
+      /* Small delay to ensure the page has started rendering */
+      setTimeout(function() {
+        document.body.classList.remove('is-leaving');
+        curtain.classList.remove('is-entering');
+      }, 50);
+    }
   });
 
   /* ----------------------------------------------------------------------

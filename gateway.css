@@ -98,7 +98,8 @@ a { color: inherit; }
   transform: translateY(-101%);
   pointer-events: none;
 }
-.page-curtain.is-leaving {
+.page-curtain.is-leaving,
+.page-curtain.is-entering {
   transform: translateY(0);
   pointer-events: auto;
   transition: transform 0.55s var(--ease);

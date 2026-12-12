@@ -116,11 +116,15 @@
   background: var(--navy);
   transform: translateY(-101%);
   pointer-events: none;
+  transition: transform 0.5s var(--ease);
 }
-.is-leaving .page-curtain {
+.is-leaving .page-curtain,
+.page-curtain.is-entering {
   transform: translateY(0);
   pointer-events: auto;
-  transition: transform 0.5s var(--ease);
+}
+.page-curtain.is-entering {
+  pointer-events: auto;
 }
 
 /* Theme switch: the circular reveal (a wave growing out of the toggle button)

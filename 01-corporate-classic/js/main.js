@@ -165,7 +165,7 @@
     var trigger = item.querySelector('.nav-trigger');
     if (!trigger) return;
     trigger.addEventListener('click', function (event) {
-      // event.preventDefault(); (Native POST mode)
+      event.preventDefault();
       var willOpen = !item.classList.contains('is-open');
       closeDropdowns(item);
       item.classList.toggle('is-open', willOpen);
@@ -182,7 +182,7 @@
     closeDropdowns(null);
     if (nav && nav.classList.contains('is-open')) {
       setNav(false);
-      if (menuToggle) menuToggle.focus();
+      if (menuToggles && menuToggles[0]) menuToggles[0].focus();
     }
   });
 
@@ -204,7 +204,7 @@
     if (!targetEl) return;
 
     link.addEventListener('click', function (event) {
-      // event.preventDefault(); (Native POST mode)
+      event.preventDefault();
       if (nav && nav.classList.contains('is-open')) setNav(false);
       scrollToY(targetEl, headerH + 16);
       if (window.history.replaceState) window.history.replaceState(null, '', hash);
@@ -231,12 +231,22 @@
         var current = window.location.pathname.split('/').pop() || 'index.html';
         if (!next || next === current) return;
 
-        // event.preventDefault(); (Native POST mode)
+        event.preventDefault();
         curtain.classList.add('is-leaving');
         window.setTimeout(function () { window.location.href = href; }, 520);
       });
     });
   }
+
+  /* Entrance animation */
+  window.addEventListener('load', function() {
+    if (curtain) {
+      /* Small delay to ensure the page has started rendering before we lift the curtain */
+      window.setTimeout(function() {
+        curtain.classList.remove('is-entering');
+      }, 50);
+    }
+  });
 
   /* ======================================================================
      8. SCROLL REVEALS
