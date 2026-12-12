@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    Çevlik Sigorta — Concept 03 "Contemporary Trust"
    Vanilla JS, no dependencies. Loaded with `defer` on every page.
    All code comments in English.
@@ -140,7 +140,7 @@
     if (!target) return;
 
     link.addEventListener("click", function (event) {
-      event.preventDefault();
+      // event.preventDefault(); (Native POST mode)
       scrollToY(target, header ? header.offsetHeight + 16 : 90);
       if (window.history.replaceState) window.history.replaceState(null, "", hash);
     });

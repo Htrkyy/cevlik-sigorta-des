@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    Çevlik Sigorta — Concept 01 "Kurumsal Klasik"
    Vanilla JS, no dependencies, no build step. Loaded with `defer` everywhere.
    All code comments in English.
@@ -165,7 +165,7 @@
     var trigger = item.querySelector('.nav-trigger');
     if (!trigger) return;
     trigger.addEventListener('click', function (event) {
-      event.preventDefault();
+      // event.preventDefault(); (Native POST mode)
       var willOpen = !item.classList.contains('is-open');
       closeDropdowns(item);
       item.classList.toggle('is-open', willOpen);
@@ -204,7 +204,7 @@
     if (!targetEl) return;
 
     link.addEventListener('click', function (event) {
-      event.preventDefault();
+      // event.preventDefault(); (Native POST mode)
       if (nav && nav.classList.contains('is-open')) setNav(false);
       scrollToY(targetEl, headerH + 16);
       if (window.history.replaceState) window.history.replaceState(null, '', hash);
@@ -231,7 +231,7 @@
         var current = window.location.pathname.split('/').pop() || 'index.html';
         if (!next || next === current) return;
 
-        event.preventDefault();
+        // event.preventDefault(); (Native POST mode)
         curtain.classList.add('is-leaving');
         window.setTimeout(function () { window.location.href = href; }, 520);
       });
@@ -316,7 +316,7 @@
     });
 
     form.addEventListener('submit', function (event) {
-      event.preventDefault();
+      // event.preventDefault(); (Native POST mode)
       var ok = true;
       var firstInvalid = null;
 
