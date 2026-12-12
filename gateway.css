@@ -326,6 +326,42 @@ h1, h2, h3 { font-family: var(--font-head); font-weight: 600; line-height: 1.12;
 .btn-primary::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: var(--radius-lg); }
 .btn-primary:focus-visible { outline-offset: 4px; }
 
+/* Action row: "open demo" + "download package" */
+.concept__actions {
+  margin-top: auto;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+}
+.concept__actions .btn-primary { margin-top: 0; }
+
+/* Secondary / download button — sits above the card's stretched link */
+.btn-download {
+  position: relative; z-index: 2;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 11px 18px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-head);
+  font-size: 14px; font-weight: 600; letter-spacing: .01em;
+  text-decoration: none;
+  transition: color .18s var(--ease), border-color .18s var(--ease), background-color .18s var(--ease), transform .18s var(--ease);
+}
+.btn-download svg {
+  width: 16px; height: 16px;
+  fill: none; stroke: currentColor; stroke-width: 1.9;
+  stroke-linecap: round; stroke-linejoin: round;
+  transition: transform .18s var(--ease);
+}
+.btn-download:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--bg-elev);
+  transform: translateY(-1px);
+}
+.btn-download:hover svg { transform: translateY(2px); }
+.btn-download:focus-visible { outline-offset: 3px; }
+
 /* -------------------------------------------------------------------------
    6. Browser frame + CSS-drawn concept miniatures
    The frame is a size container, so each miniature scales proportionally
@@ -542,7 +578,7 @@ h1, h2, h3 { font-family: var(--font-head); font-weight: 600; line-height: 1.12;
 @media (prefers-reduced-motion: reduce) {
   .js-enabled [data-reveal],
   .js-enabled [data-reveal].is-visible { opacity: 1; transform: none; transition: none; }
-  .concept, .btn-primary, .btn-primary svg, .theme-toggle { transition: none; }
+  .concept, .btn-primary, .btn-primary svg, .btn-download, .btn-download svg, .theme-toggle { transition: none; }
   .concept:hover, .concept:focus-within { transform: none; }
   .gate-brand__logo { transition: none; }
   .gate-brand:hover .gate-brand__logo,
