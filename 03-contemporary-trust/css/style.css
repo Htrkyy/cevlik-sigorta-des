@@ -113,6 +113,9 @@
    -------------------------------------------------------------------------- */
 *, *::before, *::after { box-sizing: border-box; }
 
+/* Prevent horizontal overflow caused by off-canvas drawers / transforms */
+html, body { overflow-x: clip; }
+
 html {
   -webkit-text-size-adjust: 100%;
   scroll-padding-top: calc(var(--header-h) + 16px);
@@ -386,10 +389,6 @@ hr {
 .brand-logo {
   display: inline-flex;
   align-items: center;
-  background: #fff;
-  border-radius: var(--r);
-  padding: 5px 9px;
-  box-shadow: var(--shadow-xs);
   transition: transform 0.35s var(--ease), filter 0.35s var(--ease);
 }
 .brand:hover .brand-logo,

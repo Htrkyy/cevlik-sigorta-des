@@ -89,6 +89,9 @@
 *::before,
 *::after { box-sizing: border-box; }
 
+/* Prevent horizontal overflow caused by off-canvas drawers / transforms */
+html, body { overflow-x: clip; }
+
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
