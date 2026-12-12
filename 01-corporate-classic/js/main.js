@@ -354,11 +354,15 @@
       }
 
       var submitBtn = form.querySelector('[type="submit"]');
+      var btnLabel = submitBtn ? submitBtn.textContent : '';
       if (status) {
         status.dataset.state = '';
         status.textContent = 'Gönderiliyor...';
       }
-      if (submitBtn) submitBtn.disabled = true;
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Gönderiliyor...';
+      }
 
       // FormSubmit AJAX Submission
       var endpoint = form.getAttribute('action');
@@ -374,7 +378,10 @@
             status.dataset.state = 'ok';
             status.textContent = '';
           }
-          form.hidden = true;
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Gönderildi ✓';
+          }
           if (successPanel) {
             successPanel.hidden = false;
             successPanel.setAttribute('tabindex', '-1');
@@ -385,7 +392,10 @@
         }
       })
       .catch(function() {
-        if (submitBtn) submitBtn.disabled = false;
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = btnLabel;
+        }
         if (status) {
           status.dataset.state = 'err';
           status.textContent = 'Mesaj gönderilemedi. Lütfen tekrar deneyin.';
