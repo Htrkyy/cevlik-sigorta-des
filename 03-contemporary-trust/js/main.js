@@ -320,68 +320,9 @@
     });
 
     form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var ok = true;
-      var firstInvalid = null;
-
-      fields.forEach(function (el) {
-        if (!validate(el) && !firstInvalid) firstInvalid = el;
-        if (el.getAttribute('aria-invalid') === 'true') ok = false;
-      });
-
-      if (!ok) {
-        if (status) {
-          status.dataset.state = 'err';
-          status.textContent = 'Lütfen işaretli alanları kontrol edin.';
-        }
-        if (firstInvalid) firstInvalid.focus();
-        return;
-      }
-
-      var endpoint = form.getAttribute('action');
-      var submitBtn = form.querySelector('[type="submit"]');
-
-      if (status) {
-        status.dataset.state = '';
-        status.textContent = 'Gönderiliyor…';
-      }
-      if (submitBtn) submitBtn.disabled = true;
-
-      function showSuccess() {
-        if (status) {
-          status.dataset.state = 'ok';
-          status.textContent = '';
-        }
-        form.hidden = true;
-        if (successPanel) {
-          successPanel.hidden = false;
-          successPanel.setAttribute('tabindex', '-1');
-          successPanel.focus();
-        }
-      }
-
-      function showError() {
-        if (submitBtn) submitBtn.disabled = false;
-        if (status) {
-          status.dataset.state = 'err';
-          status.textContent = 'Mesaj gönderilemedi. Lütfen tekrar deneyin.';
-        }
-      }
-
-      if (!endpoint) { showError(); return; }
-
-      fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Accept': 'application/json' },
-        body: new FormData(form)
-      })
-        .then(function (res) {
-          return res.json().catch(function () { return { success: 'false' }; });
-        })
-        .then(function (data) {
-          if (data && String(data.success) === 'true') { showSuccess(); } else { showError(); }
-        })
-        .catch(showError);
+      // Native POST mode: let browser handle submission.
+      // Validation is handled by HTML5 'required' attributes.
+      return;
     });
   });
 })();
