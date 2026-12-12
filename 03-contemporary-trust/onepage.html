@@ -231,7 +231,11 @@
       
       <div class="layout-side">
         <div class="card card--pad-lg reveal">
-          <form class="form" data-validate novalidate>
+          <form class="form" data-validate novalidate action="https://formsubmit.co/ajax/unecticdes@gmail.com" method="POST">
+            <input type="hidden" name="_subject" value="Çevlik Sigorta — Online teklif talebi">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
             <div class="form-grid form-grid--2">
               <div class="field field--full">
                 <label for="q-type">Sigorta Türü <span class="req">*</span></label>
@@ -241,16 +245,16 @@
                   <option value="kasko">Kasko</option><option value="trafik">Trafik</option>
                 </select>
               </div>
-              <div class="field"><label for="q-name">Ad Soyad <span class="req">*</span></label><input type="text" id="q-name" required></div>
-              <div class="field"><label for="q-phone">Telefon <span class="req">*</span></label><input type="tel" id="q-phone" required></div>
-              <div class="field field--full"><label for="q-email">E-posta <span class="req">*</span></label><input type="email" id="q-email" required></div>
-              <div class="field field--full"><label for="q-message">Mesaj</label><textarea id="q-message"></textarea></div>
-              <div class="field field--check field--full"><input type="checkbox" id="q-kvkk" required><label for="q-kvkk">KVKK metnini okudum, onaylıyorum.</label></div>
+              <div class="field"><label for="q-name">Ad Soyad <span class="req">*</span></label><input type="text" id="q-name" name="name" required></div>
+              <div class="field"><label for="q-phone">Telefon <span class="req">*</span></label><input type="tel" id="q-phone" name="phone" required></div>
+              <div class="field field--full"><label for="q-email">E-posta <span class="req">*</span></label><input type="email" id="q-email" name="email" required></div>
+              <div class="field field--full"><label for="q-message">Mesaj</label><textarea id="q-message" name="message"></textarea></div>
+              <div class="field field--check field--full"><input type="checkbox" id="q-kvkk" name="kvkk" required><label for="q-kvkk">KVKK metnini okudum, onaylıyorum.</label></div>
             </div>
             <button class="btn btn-primary mt-1" type="submit">Teklif İste</button>
             <p class="form-status"></p>
           </form>
-          <div class="form-success" data-form-success hidden><h3>Talebiniz alındı.</h3><p>En kısa sürede sizi arayacağız.</p></div>
+          <div class="form-success" data-form-success hidden><h3>Talebiniz alındı.</h3><p>Mesajınız e-posta ile iletildi. En kısa sürede sizi arayacağız.</p></div>
         </div>
         <aside class="side-panel reveal">
           <h2>Bize Ulaşın</h2>

@@ -266,8 +266,9 @@
   }
 
   /* ======================================================================
-     9. FORMS — front-end validation only.
-     Nothing is transmitted and no success is ever claimed.
+     9. FORMS — validated client-side, then submitted to FormSubmit
+     for email delivery. The success panel is only revealed once the
+     endpoint confirms the submission.
      ====================================================================== */
   document.querySelectorAll('form[data-validate]').forEach(function (form) {
     var status = form.querySelector('.form-status');
@@ -333,16 +334,50 @@
         return;
       }
 
+      var endpoint = form.getAttribute('action');
+      var submitBtn = form.querySelector('[type="submit"]');
+
       if (status) {
-        status.dataset.state = 'ok';
-        status.textContent = '';
+        status.dataset.state = '';
+        status.textContent = 'Gönderiliyor…';
       }
-      form.hidden = true;
-      if (successPanel) {
-        successPanel.hidden = false;
-        successPanel.setAttribute('tabindex', '-1');
-        successPanel.focus();
+      if (submitBtn) submitBtn.disabled = true;
+
+      function showSuccess() {
+        if (status) {
+          status.dataset.state = 'ok';
+          status.textContent = '';
+        }
+        form.hidden = true;
+        if (successPanel) {
+          successPanel.hidden = false;
+          successPanel.setAttribute('tabindex', '-1');
+          successPanel.focus();
+        }
       }
+
+      function showError() {
+        if (submitBtn) submitBtn.disabled = false;
+        if (status) {
+          status.dataset.state = 'err';
+          status.textContent = 'Mesaj gönderilemedi. Lütfen tekrar deneyin.';
+        }
+      }
+
+      if (!endpoint) { showError(); return; }
+
+      fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: new FormData(form)
+      })
+        .then(function (res) {
+          return res.json().catch(function () { return { success: 'false' }; });
+        })
+        .then(function (data) {
+          if (data && String(data.success) === 'true') { showSuccess(); } else { showError(); }
+        })
+        .catch(showError);
     });
   });
 })();
