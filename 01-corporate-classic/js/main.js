@@ -316,8 +316,62 @@
     });
 
     form.addEventListener('submit', function (event) {
-      // Native mailto mode: let browser handle it.
-      return;
+      event.preventDefault();
+      var ok = true;
+      var firstInvalid = null;
+
+      fields.forEach(function (el) {
+        if (!validate(el) && !firstInvalid) firstInvalid = el;
+        if (el.getAttribute('aria-invalid') === 'true') ok = false;
+      });
+
+      if (!ok) {
+        if (status) {
+          status.dataset.state = 'err';
+          status.textContent = 'Lütfen işaretli alanları kontrol edin.';
+        }
+        if (firstInvalid) firstInvalid.focus();
+        return;
+      }
+
+      var submitBtn = form.querySelector('[type="submit"]');
+      if (status) {
+        status.dataset.state = '';
+        status.textContent = 'Gönderiliyor...';
+      }
+      if (submitBtn) submitBtn.disabled = true;
+
+      // FormSubmit AJAX Submission
+      var endpoint = form.getAttribute('action');
+      fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: new FormData(form)
+      })
+      .then(function(res) { return res.json().catch(function() { return { success: 'false' }; }); })
+      .then(function(data) {
+        if (data && String(data.success) === 'true') {
+          if (status) {
+            status.dataset.state = 'ok';
+            status.textContent = '';
+          }
+          form.hidden = true;
+          if (successPanel) {
+            successPanel.hidden = false;
+            successPanel.setAttribute('tabindex', '-1');
+            successPanel.focus();
+          }
+        } else {
+          throw new Error('Server error');
+        }
+      })
+      .catch(function() {
+        if (submitBtn) submitBtn.disabled = false;
+        if (status) {
+          status.dataset.state = 'err';
+          status.textContent = 'Mesaj gönderilemedi. Lütfen tekrar deneyin.';
+        }
+      });
     });
   });
 })();
