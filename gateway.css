@@ -69,8 +69,10 @@
    ------------------------------------------------------------------------- */
 *, *::before, *::after { box-sizing: border-box; }
 
-/* Prevent horizontal overflow caused by transforms / wide content */
-html, body { overflow-x: clip; }
+/* Contain horizontal overflow from wide/transformed content.
+   Keep this on <body> only: the browser then propagates it to the viewport and
+   <body> never becomes a scroll container, which would break position: sticky. */
+body { overflow-x: clip; }
 
 html { -webkit-text-size-adjust: 100%; }
 

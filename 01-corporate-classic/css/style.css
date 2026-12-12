@@ -89,8 +89,10 @@
 *::before,
 *::after { box-sizing: border-box; }
 
-/* Prevent horizontal overflow caused by off-canvas drawers / transforms */
-html, body { overflow-x: clip; }
+/* Contain horizontal overflow from the off-canvas drawer.
+   Keep this on <body> only: the browser then propagates it to the viewport and
+   <body> never becomes a scroll container, which would break position: sticky. */
+body { overflow-x: clip; }
 
 html {
   scroll-behavior: smooth;

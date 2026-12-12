@@ -113,9 +113,6 @@
    -------------------------------------------------------------------------- */
 *, *::before, *::after { box-sizing: border-box; }
 
-/* Prevent horizontal overflow caused by off-canvas drawers / transforms */
-html, body { overflow-x: clip; }
-
 html {
   -webkit-text-size-adjust: 100%;
   scroll-padding-top: calc(var(--header-h) + 16px);
@@ -134,7 +131,10 @@ body {
   font-weight: 400;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  overflow-x: hidden;
+  /* Contain horizontal overflow from the off-canvas drawer. Keeping it on
+     <body> (never on <html>) lets the browser propagate it to the viewport, so
+     <body> stays out of the scroll-container chain and position: sticky keeps working. */
+  overflow-x: clip;
 }
 
 body.is-locked { overflow: hidden; }
@@ -939,7 +939,7 @@ hr {
   text-transform: uppercase;
   color: var(--muted);
 }
-.def-list dd { margin: 0; color: var(--ink); font-weight: 500; }
+.def-list dd { margin: 0; color: var(--ink); font-weight: 500; overflow-wrap: anywhere; }
 
 .steps { counter-reset: step; display: grid; gap: 20px; }
 .steps li {
