@@ -378,7 +378,7 @@
           headers: { Accept: "application/json" },
           body: new FormData(form),
         })
-        .then(function(res) { return res.json().catch(function() { return { success: "false" }; }); })
+        .then(function(res) { return res.json().catch(function() { return { success: "false", message: "Yanıt okunamadı (JSON değil)" }; }); })
         .then(function(data) {
           if (data && String(data.success) === "true") {
             if (status) {
@@ -395,18 +395,19 @@
               successPanel.focus();
             }
           } else {
-            throw new Error("Server error");
+            throw new Error((data && data.message) ? data.message : "Sunucu hatası");
           }
         })
-        .catch(function() {
+        .catch(function(err) {
           if (submitBtn) {
             submitBtn.disabled = false;
             submitBtn.textContent = btnLabel;
           }
           if (status) {
             status.dataset.state = "err";
-            status.textContent = "Mesaj gönderilemedi. Lütfen tekrar deneyin.";
+            status.textContent = "Mesaj gönderilemedi: " + (err && err.message ? err.message : "bilinmeyen hata");
           }
+          if (window.console) console.warn("Form gönderimi başarısız:", err);
         });
       });
     });
