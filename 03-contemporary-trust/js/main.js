@@ -320,70 +320,8 @@
     });
 
     form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var ok = true;
-      var firstInvalid = null;
-
-      fields.forEach(function (el) {
-        if (!validate(el) && !firstInvalid) firstInvalid = el;
-        if (el.getAttribute('aria-invalid') === 'true') ok = false;
-      });
-
-      if (!ok) {
-        if (status) {
-          status.dataset.state = 'err';
-          status.textContent = 'Lütfen işaretli alanları kontrol edin.';
-        }
-        if (firstInvalid) firstInvalid.focus();
-        return;
-      }
-
-      var submitBtn = form.querySelector('[type="submit"]');
-      if (status) {
-        status.dataset.state = '';
-        status.textContent = 'Gönderiliyor...';
-      }
-      if (submitBtn) submitBtn.disabled = true;
-
-      // Local PHP AJAX Submission
-      var endpoint = form.getAttribute('action');
-      var formData = new FormData(form);
-
-      fetch(endpoint, {
-        method: 'POST',
-        body: formData
-      })
-      .then(function(res) {
-        if (!res.ok) throw new Error('PHP not supported on this server');
-        return res.json(); 
-      })
-      .then(function(data) {
-        if (data.success) {
-          if (status) {
-            status.dataset.state = 'ok';
-            status.textContent = '';
-          }
-          form.hidden = true;
-          if (successPanel) {
-            successPanel.hidden = false;
-            successPanel.setAttribute('tabindex', '-1');
-            successPanel.focus();
-          }
-        } else {
-          throw new Error(data.message || 'Server error');
-        }
-      })
-      .catch(function(error) {
-        if (submitBtn) submitBtn.disabled = false;
-        if (status) {
-          status.dataset.state = 'err';
-          if (error.message.indexOf('PHP') !== -1) {
-            status.textContent = 'Hata: Bu sunucu PHP desteklemiyor. Formun çalışması için projeyi PHP destekli bir hostinge yüklemelisiniz.';
-          } else {
-            status.textContent = 'Mesaj gönderilemedi. Lütfen tekrar deneyin.';
-          }
-        }
-      });
+      // Native mailto mode: let browser handle it.
+      return;
     });
   });
 })();
