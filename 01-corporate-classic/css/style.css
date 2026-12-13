@@ -1400,6 +1400,9 @@ html.is-theme-animating * {
   .header-cta { display: none; }
 
   .primary-nav {
+    /* Desktop uses display:flex; reset it here so the nav list and the
+       mobile CTA stack vertically instead of being squeezed side-by-side. */
+    display: block;
     position: fixed;
     top: var(--header-h);
     left: 0;
