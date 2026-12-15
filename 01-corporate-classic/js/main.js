@@ -10,6 +10,8 @@
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var header = document.getElementById('siteHeader');
   var headerH = header ? header.offsetHeight : 82;
+  var heroSection = document.querySelector('.hero');
+  var heroH = heroSection ? heroSection.offsetHeight : 0;
 
   /* ======================================================================
      1. THEME TOGGLE
@@ -28,16 +30,44 @@
     });
   }
 
+  /* Circular reveal: the incoming palette wipes across the page from the toggle
+     button as an expanding disc (View Transitions API). Falls back to the plain
+     cross-fade when the API is missing or the user prefers reduced motion. */
+  function themeOrigin(btn) {
+    var rect = btn.getBoundingClientRect();
+    var x = rect.left + rect.width / 2;
+    var y = rect.top + rect.height / 2;
+    var dx = Math.max(x, window.innerWidth - x);
+    var dy = Math.max(y, window.innerHeight - y);
+    root.style.setProperty('--theme-x', x + 'px');
+    root.style.setProperty('--theme-y', y + 'px');
+    root.style.setProperty('--theme-r', Math.ceil(Math.sqrt(dx * dx + dy * dy)) + 'px');
+  }
+
+  function setTheme(next) {
+    try { localStorage.setItem('cs-theme', next); } catch (e) { /* storage blocked */ }
+    applyTheme(next);
+  }
+
   themeToggles.forEach(function (btn) {
     btn.addEventListener('click', function () {
       var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      try { localStorage.setItem('cs-theme', next); } catch (e) { /* storage blocked */ }
+      var canReveal = !reduceMotion && typeof document.startViewTransition === 'function';
 
-      if (!reduceMotion) {
-        root.classList.add('is-theme-animating');
-        window.setTimeout(function () { root.classList.remove('is-theme-animating'); }, 480);
+      if (canReveal) {
+        themeOrigin(btn);
+        root.classList.add('is-theme-swapping');
+        var transition = document.startViewTransition(function () { setTheme(next); });
+        var clear = function () { root.classList.remove('is-theme-swapping'); };
+        if (transition.finished) { transition.finished.then(clear, clear); }
+        else { window.setTimeout(clear, 700); }
+      } else {
+        if (!reduceMotion) {
+          root.classList.add('is-theme-animating');
+          window.setTimeout(function () { root.classList.remove('is-theme-animating'); }, 480);
+        }
+        setTheme(next);
       }
-      applyTheme(next);
     });
   });
 
@@ -94,7 +124,11 @@
 
   function paintScrollState() {
     var y = window.pageYOffset || document.documentElement.scrollTop || 0;
-    if (header) header.classList.toggle('is-scrolled', y > 24);
+    if (header) {
+      header.classList.toggle('is-scrolled', y > 24);
+      /* Glassmorphism only while the hero photograph is still behind the bar. */
+      header.classList.toggle('is-over-hero', heroSection ? y < heroH - headerH : false);
+    }
     if (toTop) toTop.classList.toggle('is-visible', y > 620);
   }
 
@@ -102,7 +136,11 @@
   if (!lenis) {
     window.addEventListener('scroll', paintScrollState, { passive: true });
   }
-  window.addEventListener('resize', function () { headerH = header ? header.offsetHeight : headerH; });
+  window.addEventListener('resize', function () {
+    headerH = header ? header.offsetHeight : headerH;
+    heroH = heroSection ? heroSection.offsetHeight : heroH;
+    paintScrollState();
+  });
   paintScrollState();
 
   if (toTop) {
@@ -406,4 +444,69 @@
       });
     });
   });
+
+  /* ======================================================================
+     10. HERO SLIDER
+     Decorative background carousel. It autoplays, pauses on hover/focus and
+     while the tab is hidden, and is driven by the dot / arrow controls. The
+     active index is independent of the theme, so flipping the theme only
+     crossfades the current slide's light/dark frame — it never restarts.
+     ====================================================================== */
+  var slider = document.querySelector('[data-hero-slider]');
+
+  if (slider) {
+    var slides = Array.prototype.slice.call(slider.querySelectorAll('.hero-slide'));
+
+    if (slides.length > 1) {
+      var dots = Array.prototype.slice.call(document.querySelectorAll('.hero-dot'));
+      var prevBtn = document.querySelector('[data-hero-prev]');
+      var nextBtn = document.querySelector('[data-hero-next]');
+      var heroBox = slider.parentElement;
+      var slideCount = slides.length;
+      var current = Math.max(0, slides.findIndex(function (s) { return s.classList.contains('is-active'); }));
+      var timer = null;
+      var INTERVAL = 7000;
+
+      function goTo(index) {
+        current = (index + slideCount) % slideCount;
+        slides.forEach(function (slide, i) { slide.classList.toggle('is-active', i === current); });
+        dots.forEach(function (dot, i) {
+          var on = i === current;
+          dot.classList.toggle('is-active', on);
+          if (on) { dot.setAttribute('aria-current', 'true'); }
+          else { dot.removeAttribute('aria-current'); }
+        });
+      }
+
+      function stopAuto() {
+        if (timer) { window.clearInterval(timer); timer = null; }
+      }
+
+      function startAuto() {
+        if (reduceMotion || document.hidden) return;
+        stopAuto();
+        timer = window.setInterval(function () { goTo(current + 1); }, INTERVAL);
+      }
+
+      if (prevBtn) prevBtn.addEventListener('click', function () { goTo(current - 1); startAuto(); });
+      if (nextBtn) nextBtn.addEventListener('click', function () { goTo(current + 1); startAuto(); });
+      dots.forEach(function (dot, i) {
+        dot.addEventListener('click', function () { goTo(i); startAuto(); });
+      });
+
+      if (heroBox) {
+        heroBox.addEventListener('mouseenter', stopAuto);
+        heroBox.addEventListener('mouseleave', startAuto);
+        heroBox.addEventListener('focusin', stopAuto);
+        heroBox.addEventListener('focusout', startAuto);
+      }
+
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) stopAuto(); else startAuto();
+      });
+
+      goTo(current);
+      startAuto();
+    }
+  }
 })();

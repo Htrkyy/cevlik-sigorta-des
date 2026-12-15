@@ -70,6 +70,17 @@
   --container: 1160px;
   --ease: cubic-bezier(0.76, 0, 0.24, 1);
   --ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  /* Hero photography + glass header (dark is the authored default) */
+  --hero-scrim-a:   rgba(15, 20, 25, 0.95);
+  --hero-scrim-b:   rgba(15, 20, 25, 0.74);
+  --hero-scrim-c:   rgba(15, 20, 25, 0.44);
+  --hero-ctrl-bg:   rgba(15, 20, 25, 0.42);
+  --hero-ctrl-line: rgba(243, 239, 230, 0.22);
+  --hero-dot:       rgba(243, 239, 230, 0.32);
+  --nav-glass-bg:   rgba(15, 20, 25, 0.42);
+  --nav-glass-line: rgba(243, 239, 230, 0.12);
+  --nav-glass-shadow: 0 12px 34px rgba(0, 0, 0, 0.3);
 }
 
 /* Light theme — warm paper, same structure, calmer accent */
@@ -106,6 +117,17 @@
   --shadow-sm: 0 1px 2px rgba(18, 24, 32, 0.05), 0 3px 10px rgba(18, 24, 32, 0.05);
   --shadow-md: 0 6px 16px rgba(18, 24, 32, 0.07), 0 18px 40px rgba(18, 24, 32, 0.08);
   --shadow-lg: 0 14px 32px rgba(18, 24, 32, 0.10), 0 40px 90px rgba(18, 24, 32, 0.12);
+
+  /* Brighter, warmer hero imagery needs a lighter scrim to stay readable. */
+  --hero-scrim-a:   rgba(244, 241, 234, 0.93);
+  --hero-scrim-b:   rgba(244, 241, 234, 0.74);
+  --hero-scrim-c:   rgba(244, 241, 234, 0.34);
+  --hero-ctrl-bg:   rgba(255, 253, 248, 0.55);
+  --hero-ctrl-line: rgba(18, 24, 32, 0.16);
+  --hero-dot:       rgba(18, 24, 32, 0.26);
+  --nav-glass-bg:   rgba(244, 241, 234, 0.5);
+  --nav-glass-line: rgba(18, 24, 32, 0.1);
+  --nav-glass-shadow: 0 12px 34px rgba(18, 24, 32, 0.12);
 }
 
 /* --------------------------------------------------------------------------
@@ -189,6 +211,35 @@ html.is-theme-animating * {
     fill 0.42s var(--ease-soft),
     stroke 0.42s var(--ease-soft),
     box-shadow 0.42s var(--ease-soft) !important;
+}
+
+/* Circular reveal (View Transitions API): the incoming theme wipes in from
+   the toggle button as an expanding disc instead of snapping. JS sets
+   --theme-x / --theme-y / --theme-r on <html> from the click point. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) {
+  z-index: 2;
+  animation: theme-circle 0.62s var(--ease-soft) both;
+}
+@keyframes theme-circle {
+  from { clip-path: circle(0px at var(--theme-x, 50%) var(--theme-y, 50%)); }
+  to   { clip-path: circle(var(--theme-r, 140vmax) at var(--theme-x, 50%) var(--theme-y, 50%)); }
+}
+
+/* The sun/moon glyph dips out and back as the palette flips. */
+html.is-theme-swapping .theme-toggle svg,
+html.is-theme-animating .theme-toggle svg {
+  animation: theme-icon-spin 0.6s var(--ease-soft);
+}
+@keyframes theme-icon-spin {
+  0%   { transform: rotate(0deg) scale(1);     opacity: 1; }
+  55%  { transform: rotate(-90deg) scale(0.5); opacity: 0; }
+  100% { transform: rotate(0deg) scale(1);     opacity: 1; }
 }
 
 /* --------------------------------------------------------------------------
@@ -402,12 +453,21 @@ html.is-theme-animating * {
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid transparent;
-  transition: border-color 0.3s ease, background 0.3s ease;
+  transition: border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
   width: 100%;
 }
 .site-header.is-scrolled {
   border-bottom-color: var(--line);
   background: color-mix(in srgb, var(--bg) 94%, transparent);
+}
+/* Glass state while the hero photograph sits directly behind the header.
+   Toggled from JS and declared after .is-scrolled so it wins the tie. */
+.site-header.is-over-hero {
+  background: var(--nav-glass-bg);
+  border-bottom-color: var(--nav-glass-line);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  box-shadow: var(--nav-glass-shadow);
 }
 
 .header-inner {
@@ -617,12 +677,97 @@ html.is-theme-animating * {
   z-index: 2;
 }
 .hero-grid {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   gap: clamp(1.75rem, 4vw, 3.25rem);
   align-items: center;
 }
 .hero-grid > * { min-width: 0; }
+
+/* Hero photographic slider -------------------------------------------------
+   A decorative, full-bleed background carousel. Each slide carries a dark and
+   a light frame of the same scene; the theme decides which one shows, so a
+   theme flip crossfades the image instead of restarting the carousel. */
+.hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.9s var(--ease-soft);
+}
+.hero-slide.is-active { opacity: 1; }
+.hero-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 1;
+  /* Slow drift so the stills breathe; a transform transition (not a keyframe)
+     means the outgoing slide shrinks back gradually instead of snapping. */
+  transform: scale(1.02);
+  transition: opacity 0.7s var(--ease-soft), transform 9s linear;
+}
+.hero-slide.is-active .hero-img { transform: scale(1.1); }
+.hero-img--light { opacity: 0; }
+[data-theme="light"] .hero-img--dark { opacity: 0; }
+[data-theme="light"] .hero-img--light { opacity: 1; }
+
+/* Scrim: keeps the headline, lead copy and the glass header legible over the
+   photograph. Heavier top-left (behind the navbar) and left (behind the text). */
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, var(--hero-scrim-b) 0%, transparent 30%),
+    linear-gradient(100deg, var(--hero-scrim-a) 0%, var(--hero-scrim-b) 40%, var(--hero-scrim-c) 70%, transparent 96%);
+}
+
+/* Controls sit in flow beneath the grid so they never cover the summary card. */
+.hero-controls {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: clamp(1.75rem, 3.5vw, 2.6rem);
+}
+.hero-arrow {
+  width: 44px;
+  height: 44px;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid var(--hero-ctrl-line);
+  border-radius: var(--r-pill);
+  background: var(--hero-ctrl-bg);
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+.hero-arrow:hover { border-color: var(--accent); color: var(--accent); }
+.hero-arrow svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+.hero-dots { display: flex; align-items: center; gap: 0.5rem; }
+.hero-dot {
+  width: 26px;
+  height: 3px;
+  padding: 0;
+  border: none;
+  border-radius: 2px;
+  background: var(--hero-dot);
+  cursor: pointer;
+  transition: background 0.3s ease, width 0.3s var(--ease-soft);
+}
+.hero-dot:hover { background: var(--accent-hover); }
+.hero-dot.is-active { width: 44px; background: var(--accent); }
 
 .hero-brand {
   font-family: var(--font-mono);

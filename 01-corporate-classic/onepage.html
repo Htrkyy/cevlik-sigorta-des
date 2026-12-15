@@ -79,6 +79,24 @@
 
   <!-- HERO -->
   <section class="hero">
+    <!-- Decorative photographic slider. Every slide carries a dark and a light
+         frame of the same scene, so a theme flip only crossfades the current
+         slide's image instead of restarting the carousel. -->
+    <div class="hero-media" data-hero-slider aria-hidden="true">
+      <div class="hero-slide is-active">
+        <img class="hero-img hero-img--dark" src="assets/img/hero/dark-1.jpg" alt="" width="1376" height="768" fetchpriority="high" decoding="async">
+        <img class="hero-img hero-img--light" src="assets/img/hero/light-1.jpg" alt="" width="1376" height="768" decoding="async">
+      </div>
+      <div class="hero-slide">
+        <img class="hero-img hero-img--dark" src="assets/img/hero/dark-2.jpg" alt="" width="1376" height="768" loading="lazy" decoding="async">
+        <img class="hero-img hero-img--light" src="assets/img/hero/light-2.jpg" alt="" width="1376" height="768" loading="lazy" decoding="async">
+      </div>
+      <div class="hero-slide">
+        <img class="hero-img hero-img--dark" src="assets/img/hero/dark-3.jpg" alt="" width="1376" height="768" loading="lazy" decoding="async">
+        <img class="hero-img hero-img--light" src="assets/img/hero/light-3.jpg" alt="" width="1376" height="768" loading="lazy" decoding="async">
+      </div>
+      <div class="hero-scrim"></div>
+    </div>
     <div class="container hero-grid">
       <div>
         <p class="hero-brand">Çevlik Sigorta · Sancaktepe / İstanbul</p>
@@ -131,6 +149,22 @@
         <div class="panel-footer">
           <a class="btn btn-primary btn-block" href="#teklif">Hemen Teklif Al</a>
         </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="hero-controls" data-hero-controls>
+        <button class="hero-arrow" type="button" data-hero-prev aria-label="Önceki görsel">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+        <div class="hero-dots" role="group" aria-label="Hero görselleri">
+          <button class="hero-dot is-active" type="button" aria-label="1. görsel" aria-current="true"></button>
+          <button class="hero-dot" type="button" aria-label="2. görsel"></button>
+          <button class="hero-dot" type="button" aria-label="3. görsel"></button>
+        </div>
+        <button class="hero-arrow" type="button" data-hero-next aria-label="Sonraki görsel">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
       </div>
     </div>
   </section>
